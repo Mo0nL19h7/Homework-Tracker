@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homework Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0d0f">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0f;--s:#17171a;--s2:#222227;--t:#ececef;--m:#8d8d98;--r:#e5383b;--b:#2b2b31}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,"Noto Sans Thai",Sarabun,sans-serif}
+#app{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+h1{font-size:21px;margin:0;flex:1;font-weight:700}
+h1 b{color:var(--r)}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}
+button:hover,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--r);outline:none}
+.pri{background:var(--r);border-color:var(--r);color:#fff}
+.tabs{display:flex;gap:6px;margin-bottom:10px;align-items:center}
+.tabs button.on{border-color:var(--r);color:var(--r)}
+.tabs select{margin-left:auto;max-width:48%}
+.banner{background:rgba(229,56,59,.12);border:1px solid var(--r);color:#ff8a8c;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.card{display:flex;gap:10px;background:var(--s);border:1px solid var(--b);border-left:4px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
+.card.soon{border-left-color:var(--r);background:rgba(229,56,59,.07)}
+.card.over{border-color:var(--r);background:rgba(229,56,59,.17)}
+.card.done{opacity:.45}
+.card.done .tt{text-decoration:line-through}
+.body{flex:1;min-width:0}
+.tt{font-weight:600;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--m)}
+.tag{padding:1px 9px;border-radius:99px;font-size:12px;color:#000;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.note{font-size:13px;color:var(--m);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thumbs{display:flex;gap:6px;margin-top:6px}
+.thumbs img{width:54px;height:54px;object-fit:cover;border-radius:6px}
+input[type=checkbox]{accent-color:var(--r);width:20px;height:20px;margin-top:2px;padding:0}
+.cal{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cal b{flex:1;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.grid div{text-align:center;padding:7px 0;border-radius:8px;background:var(--s);font-size:14px;cursor:pointer;border:1px solid transparent;min-height:46px}
+.grid .h{background:none;color:var(--m);cursor:default;font-size:12px;min-height:0}
+.grid .e{background:none;cursor:default}
+.grid .td{border-color:var(--m)}
+.grid .sel{border-color:var(--r);color:var(--r)}
+.grid small{display:block;color:var(--r);font-size:10px;line-height:12px}
+.empty{text-align:center;color:var(--m);padding:32px 0}
+dialog{background:var(--s);color:var(--t);border:1px solid var(--b);border-radius:14px;width:min(520px,94vw);max-height:92vh;padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog h2{margin:0 0 4px;font-size:18px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+dialog input:not([type=color]),dialog select,dialog textarea{width:100%}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.acts{display:flex;gap:8px;margin-top:16px}.acts .sp{flex:1}
+.imgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.imgs div{position:relative}
+.imgs img{width:92px;height:92px;object-fit:cover;border-radius:8px}
+.imgs button{position:absolute;top:3px;right:3px;padding:0 7px;line-height:20px}
+.sub{display:flex;gap:6px;margin-bottom:6px}
+.sub input[type=color]{width:42px;padding:2px;flex:none}
+.sub input:first-child{flex:1}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:4px;min-height:7px}
+.dots i{width:7px;height:7px;border-radius:50%;display:block}
+.dots em{font-style:normal;font-size:9px;line-height:7px;color:var(--m)}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hd span{flex:1;color:var(--m);font-size:13px}
+.btns{display:flex;gap:6px;margin-top:8px}
+.sec{color:var(--m);font-size:13px;margin:12px 0 6px}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<dialog id="cfm"></dialog>
+<script>
+const DEF=[["Thai","ภาษาไทย"],["Math","คณิตศาสตร์"],["Applied Math","คณิตศาสตร์ประยุกต์"],["Science","วิทยาศาสตร์"],["Energy and Environmental","พลังงานและสิ่งแวดล้อม"],["Physics","ฟิสิกส์"],["English","ภาษาอังกฤษ"],["Everyday English","อังกฤษในชีวิตประจำวัน"],["Social Studies","สังคมศึกษา"],["History","ประวัติศาสตร์"],["Chinese","ภาษาจีน"],["Career","อาชีพ"],["Music","ดนตรี"],["Art","ศิลปะ"],["PE","พลศึกษา"],["Anti-Corruption Education","ต้านทุจริตศึกษา"],["Christianity","คริสต์ศาสนา"],["Design and Technology","การออกแบบและเทคโนโลยี"],["Others","อื่น ๆ"]];
+const PAL=['#e5383b','#f77f00','#fcbf49','#9ef01a','#38b000','#06d6a0','#00b4d8','#4895ef','#4361ee','#7b2cbf','#c77dff','#f72585','#ff758f','#a98467','#adb5bd','#2ec4b6','#ff9f1c','#ef476f'];
+const L={
+en:{app:'Homework',list:'List',cal:'Calendar',all:'All subjects',add:'Add homework',today:'Due today',tomorrow:'Due tomorrow',inDays:'Due in {n} days',overdue:'Overdue {n} days',title:'Title',subject:'Subject',due:'Send date',priority:'Priority',high:'High',med:'Medium',low:'Low',remind:'Remind me (days before)',notes:'Notes',pics:'Pictures',addPic:'Add picture',save:'Save',del:'Delete',cancel:'Cancel',close:'Close',settings:'Settings',lang:'Language',defRemind:'Default reminder (days before)',subjects:'Subjects',addSub:'Add subject',newSub:'New subject',exp:'Export backup',imp:'Import backup',empty:'No homework here. Add your first one.',banner:'{n} homework need attention',quota:'Storage is full. Delete some pictures or export a backup.',confirm:'Delete this homework?',confirmSub:'Delete this subject?',bad:'Enter a title and a send date.',badFile:'This file is not a valid backup.',edit:'Edit homework',shown:'Showing {d}. Tap the day again to clear.',finished:'Finished',given:'Given',doneOn:'Finished',undo:'Undo',restore:'Restore',clear:'Clear finished',confirmClear:'Delete all finished homework permanently?',givenDate:'Given date (when the teacher gave it)',noFinished:'No finished homework yet.',noDay:'Nothing due on this day.',noSave:'Could not save. Storage may be full, or this page is opened in a view that blocks saving.'},
+th:{app:'การบ้าน',list:'รายการ',cal:'ปฏิทิน',all:'ทุกวิชา',add:'เพิ่มการบ้าน',today:'ส่งวันนี้',tomorrow:'ส่งพรุ่งนี้',inDays:'ส่งอีก {n} วัน',overdue:'เลยกำหนด {n} วัน',title:'ชื่องาน',subject:'วิชา',due:'วันส่ง',priority:'ความสำคัญ',high:'สูง',med:'ปานกลาง',low:'ต่ำ',remind:'เตือนล่วงหน้า (วัน)',notes:'บันทึก',pics:'รูปภาพ',addPic:'เพิ่มรูป',save:'บันทึก',del:'ลบ',cancel:'ยกเลิก',close:'ปิด',settings:'ตั้งค่า',lang:'ภาษา',defRemind:'เตือนล่วงหน้าเริ่มต้น (วัน)',subjects:'วิชา',addSub:'เพิ่มวิชา',newSub:'วิชาใหม่',exp:'ส่งออกข้อมูลสำรอง',imp:'นำเข้าข้อมูลสำรอง',empty:'ยังไม่มีการบ้าน เพิ่มงานแรกได้เลย',banner:'มีการบ้าน {n} งานที่ต้องรีบทำ',quota:'พื้นที่เก็บข้อมูลเต็ม ลบรูปบางส่วนหรือส่งออกข้อมูลสำรองก่อน',confirm:'ลบการบ้านนี้?',confirmSub:'ลบวิชานี้?',bad:'กรอกชื่องานและวันส่งก่อน',badFile:'ไฟล์นี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง',edit:'แก้ไขการบ้าน',shown:'กำลังแสดง {d} แตะวันเดิมอีกครั้งเพื่อล้าง',finished:'เสร็จแล้ว',given:'ได้รับ',doneOn:'เสร็จเมื่อ',undo:'ย้อนกลับ',restore:'นำกลับ',clear:'ล้างงานที่เสร็จแล้ว',confirmClear:'ลบการบ้านที่เสร็จแล้วทั้งหมดอย่างถาวร?',givenDate:'วันที่ได้รับ (วันที่ครูสั่ง)',noFinished:'ยังไม่มีการบ้านที่เสร็จแล้ว',noDay:'ไม่มีงานที่ส่งในวันนี้',noSave:'บันทึกไม่ได้ พื้นที่อาจเต็ม หรือหน้านี้เปิดในโหมดที่ไม่อนุญาตให้บันทึก'}
+};
+let S;
+function fresh(){return{v:2,lang:'en',remind:1,subjects:DEF.map((n,i)=>({id:i===DEF.length-1?'others':'s'+i,n:{en:n[0],th:n[1]},c:i===DEF.length-1?'#adb5bd':PAL[i%PAL.length]})),tasks:[]}}
+function migrate(d){
+ const td=iso(new Date());
+ if(!d.v){if(!d.subjects.some(x=>x.id==='others'))d.subjects.push({id:'others',n:{en:'Others',th:'อื่น ๆ'},c:'#adb5bd'});d.v=2}
+ d.tasks.forEach(t=>{if(!t.added){const m=/^t(\d{10,})$/.exec(t.id);t.added=m?iso(new Date(+m[1])):td}if(t.done&&!t.doneAt)t.doneAt=Date.now()});
+ return d}
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('hw',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function idbGet(){const d=await idb();return new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get('data');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function idbSet(v){const d=await idb();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,'data');t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})}
+function save(){const c=structuredClone(S);
+ idbSet(c).catch(()=>{try{localStorage.setItem('hw_v1',JSON.stringify(c))}catch(e){ask(T('noSave'))}});
+ return true}
+const T=k=>L[S.lang][k]||k;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const loc=()=>S.lang==='th'?'th-TH-u-ca-gregory':'en-GB';
+const sn=s=>!s?'—':typeof s.n==='string'?s.n:(s.n[S.lang]||s.n.en);
+const dl=t=>Math.round((new Date(t.due+'T00:00')-new Date(iso(new Date())+'T00:00'))/864e5);
+const key=t=>dl(t)-t.p*2; // lower = more urgent: days left minus priority bonus
+const PC=['#8d8d98','#fcbf49','#e5383b'];
+let view='list',filt='',selDay=iso(new Date()),cm=new Date();cm.setDate(1);let draft=[];
+
+function dueLbl(t){const d=dl(t);return d===0?T('today'):d===1?T('tomorrow'):d<0?T('overdue').replace('{n}',-d):T('inDays').replace('{n}',d)}
+let pend={};
+const act=t=>!t.done||pend[t.id];
+const fl=t=>!filt||t.s===filt;
+function sorted(){return S.tasks.filter(t=>fl(t)&&act(t)).sort((a,b)=>key(a)-key(b))}
+function finished(){return S.tasks.filter(t=>t.done&&fl(t)).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0))}
+
+function render(){
+ document.documentElement.lang=S.lang;
+ const need=S.tasks.filter(t=>!t.done&&dl(t)<=t.r).length;
+ let h=`<header><h1>${T('app')} <b>•</b></h1><button class="pri" onclick="openEdit()">+ ${T('add')}</button><button onclick="openSet()" aria-label="${T('settings')}">⚙</button></header>`;
+ if(need)h+=`<div class="banner">${T('banner').replace('{n}',need)}</div>`;
+ h+=`<div class="tabs"><button class="${view==='list'?'on':''}" onclick="view='list';render()">${T('list')}</button><button class="${view==='cal'?'on':''}" onclick="view='cal';render()">${T('cal')}</button><button class="${view==='fin'?'on':''}" onclick="view='fin';render()">${T('finished')}</button><select onchange="filt=this.value;render()"><option value="">${T('all')}</option>${S.subjects.map(s=>`<option value="${s.id}" ${filt===s.id?'selected':''}>${esc(sn(s))}</option>`).join('')}</select></div>`;
+ if(view==='fin'){const f=finished();
+  h+=`<div class="hd"><span>${f.length}</span>${f.length?`<button onclick="clearFin()">${T('clear')}</button>`:''}</div>`;
+  h+=f.length?f.map(finCard).join(''):`<div class="empty">${T('noFinished')}</div>`}
+ else if(view==='cal'){h+=calHtml();const day=S.tasks.filter(t=>t.due===selDay&&act(t)&&fl(t));
+  h+=day.length?day.map(card).join(''):`<div class="empty">${T('noDay')}</div>`}
+ else{const list=sorted();h+=list.length?list.map(card).join(''):`<div class="empty">${T('empty')}</div>`}
+ $('#app').innerHTML=h;
+}
+function card(t){
+ const s=S.subjects.find(x=>x.id===t.s),d=dl(t);
+ const pn=!!(t.done&&pend[t.id]),cls=pn?'done':d<0?'over':d<=t.r?'soon':'';
+ return `<div class="card ${cls}" onclick="openEdit('${t.id}')">
+ <input type="checkbox" ${t.done?'checked':''} onclick="event.stopPropagation()" onchange="toggle('${t.id}')" aria-label="done">
+ <div class="body"><div class="tt">${esc(t.title)}</div>
+ <div class="meta"><span class="tag" style="background:${s?s.c:'#888'}">${esc(sn(s))}</span><span>${dueLbl(t)} · ${fmt(t.due)}</span><span>${T('given')}: ${fmt(t.added)}</span><span class="dot" style="background:${PC[t.p]}" title="${[T('low'),T('med'),T('high')][t.p]}"></span></div>
+ ${t.notes?`<div class="note">${esc(t.notes)}</div>`:''}
+ ${t.imgs&&t.imgs.length?`<div class="thumbs">${t.imgs.slice(0,3).map(i=>`<img src="${i}" alt="">`).join('')}</div>`:''}</div></div>`;
+}
+function toggle(id){const t=S.tasks.find(x=>x.id===id);
+ if(pend[id]){clearTimeout(pend[id]);delete pend[id];t.done=false;delete t.doneAt}
+ else if(t.done){t.done=false;delete t.doneAt}
+ else{t.done=true;t.doneAt=Date.now();pend[id]=setTimeout(()=>{delete pend[id];render()},5000)}
+ save();render()}
+const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString(loc(),{day:'numeric',month:'short'}):'—';
+function finCard(t){
+ const s=S.subjects.find(x=>x.id===t.s);
+ return `<div class="card" onclick="openEdit('${t.id}')"><div class="body"><div class="tt">${esc(t.title)}</div>
+ <div class="meta"><span class="tag" style="background:${s?s.c:'#888'}">${esc(sn(s))}</span><span>${T('due')}: ${fmt(t.due)}</span><span>${T('given')}: ${fmt(t.added)}</span><span>${T('doneOn')}: ${t.doneAt?new Date(t.doneAt).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—'}</span><span class="dot" style="background:${PC[t.p]}" title="${[T('low'),T('med'),T('high')][t.p]}"></span></div>
+ ${t.notes?`<div class="note" style="white-space:normal">${esc(t.notes)}</div>`:''}
+ ${t.imgs&&t.imgs.length?`<div class="thumbs" style="flex-wrap:wrap">${t.imgs.map(i=>`<img src="${i}" alt="">`).join('')}</div>`:''}
+ <div class="btns"><button onclick="event.stopPropagation();restore('${t.id}')">${T('restore')}</button><button onclick="event.stopPropagation();delF('${t.id}')">${T('del')}</button></div></div></div>`}
+function restore(id){const t=S.tasks.find(x=>x.id===id);t.done=false;delete t.doneAt;save();render()}
+function delF(id){ask(T('confirm'),()=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();render()})}
+function clearFin(){ask(T('confirmClear'),()=>{S.tasks=S.tasks.filter(t=>!t.done);save();render()})}
+
+function calHtml(){
+ const y=cm.getFullYear(),m=cm.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=iso(new Date());
+ let g='';for(let i=0;i<7;i++)g+=`<div class="h">${new Date(2024,0,7+i).toLocaleDateString(loc(),{weekday:'short'})}</div>`;
+ for(let i=0;i<first;i++)g+='<div class="e"></div>';
+ for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),ts=S.tasks.filter(t=>t.due===k&&act(t)&&fl(t));
+  g+=`<div class="${k===td?'td':''} ${k===selDay?'sel':''}" onclick="pick('${k}')">${d}<span class="dots">${ts.slice(0,4).map(t=>`<i style="background:${(S.subjects.find(x=>x.id===t.s)||{}).c||'#888'}"></i>`).join('')}${ts.length>4?`<em>+${ts.length-4}</em>`:''}</span></div>`}
+ return `<div class="cal"><button onclick="mv(-1)">‹</button><b>${cm.toLocaleDateString(loc(),{month:'long',year:'numeric'})}</b><button onclick="mv(1)">›</button></div><div class="grid">${g}</div>`+
+  `<p class="sec">${new Date(selDay+'T00:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})}</p>`;
+}
+function mv(n){cm.setMonth(cm.getMonth()+n);render()}
+function pick(k){selDay=k;render()}
+
+function openEdit(id){
+ const t=id?S.tasks.find(x=>x.id===id):{title:'',s:S.subjects[0]?.id,due:iso(new Date()),added:iso(new Date()),p:1,r:S.remind,notes:'',imgs:[]};
+ draft=(t.imgs||[]).slice();
+ $('#dlg').innerHTML=`<h2>${id?T('edit'):T('add')}</h2>
+ <label>${T('title')}</label><input id="f-t" value="${esc(t.title)}">
+ <div class="row"><div><label>${T('subject')}</label><select id="f-s">${S.subjects.map(s=>`<option value="${s.id}" ${s.id===t.s?'selected':''}>${esc(sn(s))}</option>`).join('')}</select></div>
+ <div><label>${T('due')}</label><input id="f-d" type="date" value="${t.due}"></div></div>
+ <label>${T('givenDate')}</label><input id="f-a" type="date" value="${t.added}">
+ <div class="row"><div><label>${T('priority')}</label><select id="f-p">${[T('low'),T('med'),T('high')].map((x,i)=>`<option value="${i}" ${i===t.p?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div><label>${T('remind')}</label><input id="f-r" type="number" min="0" max="60" value="${t.r}"></div></div>
+ <label>${T('notes')}</label><textarea id="f-n" rows="3">${esc(t.notes)}</textarea>
+ <label>${T('pics')}</label><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div class="imgs" id="f-i"></div>
+ <div class="acts">${id?`<button onclick="del('${id}')">${T('del')}</button>`:''}<span class="sp"></span><button onclick="$('#dlg').close()">${T('cancel')}</button><button class="pri" onclick="saveTask('${id||''}')">${T('save')}</button></div>`;
+ drawImgs();$('#dlg').showModal();
+}
+function drawImgs(){$('#f-i').innerHTML=draft.map((s,i)=>`<div><img src="${s}" alt=""><button onclick="draft.splice(${i},1);drawImgs()" aria-label="remove">×</button></div>`).join('')}
+const shrink=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(f)});
+async function addImgs(inp){for(const f of inp.files)draft.push(await shrink(f));inp.value='';drawImgs()}
+function saveTask(id){
+ const title=$('#f-t').value.trim(),due=$('#f-d').value;
+ if(!title||!due)return ask(T('bad'));
+ const o={title,s:$('#f-s').value,due,added:$('#f-a').value||iso(new Date()),p:+$('#f-p').value,r:Math.max(0,+$('#f-r').value||0),notes:$('#f-n').value.trim(),imgs:draft};
+ if(id)Object.assign(S.tasks.find(x=>x.id===id),o);else S.tasks.push({id:'t'+Date.now(),done:false,...o});
+ if(save()){$('#dlg').close();render()}
+}
+function ask(msg,yes){const c=$('#cfm');
+ c.innerHTML=`<p style="margin:0 0 4px">${esc(msg)}</p><div class="acts"><span class="sp"></span>${yes?`<button onclick="$('#cfm').close()">${T('cancel')}</button><button class="pri" id="cfm-y">${T('del')}</button>`:`<button class="pri" onclick="$('#cfm').close()">OK</button>`}</div>`;
+ if(yes)$('#cfm-y').onclick=()=>{c.close();yes()};
+ c.showModal()}
+function del(id){ask(T('confirm'),()=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();$('#dlg').close();render()})}
+
+function openSet(){
+ $('#dlg').innerHTML=`<h2>${T('settings')}</h2>
+ <div class="row"><div><label>${T('lang')}</label><select onchange="S.lang=this.value;save();render();openSet()"><option value="en" ${S.lang==='en'?'selected':''}>English</option><option value="th" ${S.lang==='th'?'selected':''}>ไทย</option></select></div>
+ <div><label>${T('defRemind')}</label><input type="number" min="0" max="60" value="${S.remind}" onchange="S.remind=Math.max(0,+this.value||0);save()"></div></div>
+ <label>${T('subjects')}</label><div id="subs">${S.subjects.map(subRow).join('')}</div>
+ <button onclick="addSub()">+ ${T('addSub')}</button>
+ <div class="acts"><button onclick="exp()">${T('exp')}</button><button onclick="$('#imp').click()">${T('imp')}</button><span class="sp"></span><button class="pri" onclick="$('#dlg').close();render()">${T('close')}</button></div>
+ <input id="imp" type="file" accept="application/json" hidden onchange="imp(this)">`;
+ if(!$('#dlg').open)$('#dlg').showModal();
+}
+const subRow=s=>`<div class="sub"><input value="${esc(sn(s))}" onchange="ren('${s.id}',this.value)"><input type="color" value="${s.c}" onchange="S.subjects.find(x=>x.id==='${s.id}').c=this.value;save()"><button onclick="delSub('${s.id}')" aria-label="${T('del')}">×</button></div>`;
+function ren(id,v){const s=S.subjects.find(x=>x.id===id);if(v.trim()){s.n=v.trim();save()}}
+function addSub(){S.subjects.push({id:'s'+Date.now(),n:T('newSub'),c:PAL[S.subjects.length%PAL.length]});save();openSet()}
+function delSub(id){ask(T('confirmSub'),()=>{S.subjects=S.subjects.filter(x=>x.id!==id);if(filt===id)filt='';save();openSet()})}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='homework-backup-'+iso(new Date())+'.json';a.click()}
+function imp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.tasks)||!Array.isArray(d.subjects))throw 0;S=migrate(d);save();render();openSet()}catch(e){ask(T('badFile'))}};r.readAsText(f)}
+async function boot(){
+ let d=null;
+ try{d=await idbGet()}catch(e){}
+ if(!d){try{d=JSON.parse(localStorage.getItem('hw_v1'))}catch(e){}}
+ S=d&&d.tasks&&d.subjects?migrate(d):fresh();
+ render();save();
+ try{navigator.storage.persist()}catch(e){}
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+boot();
+</script>
+</body>
+</html>
