@@ -12,15 +12,15 @@
 body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,"Noto Sans Thai",Sarabun,sans-serif}
 #app{max-width:760px;margin:0 auto;padding:16px}
 header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-h1{font-size:21px;margin:0;flex:1;font-weight:700}
+h1{font-size:19px;margin:0;flex:1;min-width:0;font-weight:700}
 h1 b{color:var(--r)}
 button,select,input,textarea{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:8px 10px}
 button{cursor:pointer}
 button:hover,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--r);outline:none}
 .pri{background:var(--r);border-color:var(--r);color:#fff}
-.tabs{display:flex;gap:6px;margin-bottom:10px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
 .tabs button.on{border-color:var(--r);color:var(--r)}
-.tabs select{margin-left:auto;max-width:48%}
+.tabs select{flex:1 1 140px;min-width:0}
 .banner{background:rgba(229,56,59,.12);border:1px solid var(--r);color:#ff8a8c;border-radius:10px;padding:8px 12px;margin-bottom:10px}
 .card{display:flex;gap:10px;background:var(--s);border:1px solid var(--b);border-left:4px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
 .card.soon{border-left-color:var(--r);background:rgba(229,56,59,.07)}
@@ -38,7 +38,7 @@ button:hover,button:focus-visible,input:focus-visible,select:focus-visible,texta
 input[type=checkbox]{accent-color:var(--r);width:20px;height:20px;margin-top:2px;padding:0}
 .cal{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .cal b{flex:1;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
 .grid div{text-align:center;padding:7px 0;border-radius:8px;background:var(--s);font-size:14px;cursor:pointer;border:1px solid transparent;min-height:46px}
 .grid .h{background:none;color:var(--m);cursor:default;font-size:12px;min-height:0}
 .grid .e{background:none;cursor:default}
@@ -51,8 +51,8 @@ dialog::backdrop{background:rgba(0,0,0,.72)}
 dialog h2{margin:0 0 4px;font-size:18px}
 label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
 dialog input:not([type=color]),dialog select,dialog textarea{width:100%}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.acts{display:flex;gap:8px;margin-top:16px}.acts .sp{flex:1}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts .sp{flex:1}
 .imgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .imgs div{position:relative}
 .imgs img{width:92px;height:92px;object-fit:cover;border-radius:8px}
@@ -67,6 +67,18 @@ dialog input:not([type=color]),dialog select,dialog textarea{width:100%}
 .hd span{flex:1;color:var(--m);font-size:13px}
 .btns{display:flex;gap:6px;margin-top:8px}
 .sec{color:var(--m);font-size:13px;margin:12px 0 6px}
+html,body{overflow-x:hidden}
+.pri{white-space:nowrap}
+.flag{flex:none;width:24px;height:24px}
+.foot{text-align:center;color:var(--m);font-size:12px;margin:28px 0 8px}
+dialog{max-width:94vw}
+dialog h2{outline:none}
+input[type=checkbox]{flex:none}
+input[type=date],input[type=number],.sub input{min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.bar input{flex:2 1 160px;min-width:0}
+.bar select{flex:1 1 140px;min-width:0}
+.card.done{cursor:default}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
 </style>
 </head>
@@ -78,8 +90,8 @@ dialog input:not([type=color]),dialog select,dialog textarea{width:100%}
 const DEF=[["Thai","ภาษาไทย"],["Math","คณิตศาสตร์"],["Applied Math","คณิตศาสตร์ประยุกต์"],["Science","วิทยาศาสตร์"],["Energy and Environmental","พลังงานและสิ่งแวดล้อม"],["Physics","ฟิสิกส์"],["English","ภาษาอังกฤษ"],["Everyday English","อังกฤษในชีวิตประจำวัน"],["Social Studies","สังคมศึกษา"],["History","ประวัติศาสตร์"],["Chinese","ภาษาจีน"],["Career","อาชีพ"],["Music","ดนตรี"],["Art","ศิลปะ"],["PE","พลศึกษา"],["Anti-Corruption Education","ต้านทุจริตศึกษา"],["Christianity","คริสต์ศาสนา"],["Design and Technology","การออกแบบและเทคโนโลยี"],["Others","อื่น ๆ"]];
 const PAL=['#e5383b','#f77f00','#fcbf49','#9ef01a','#38b000','#06d6a0','#00b4d8','#4895ef','#4361ee','#7b2cbf','#c77dff','#f72585','#ff758f','#a98467','#adb5bd','#2ec4b6','#ff9f1c','#ef476f'];
 const L={
-en:{app:'Homework',list:'List',cal:'Calendar',all:'All subjects',add:'Add homework',today:'Due today',tomorrow:'Due tomorrow',inDays:'Due in {n} days',overdue:'Overdue {n} days',title:'Title',subject:'Subject',due:'Send date',priority:'Priority',high:'High',med:'Medium',low:'Low',remind:'Remind me (days before)',notes:'Notes',pics:'Pictures',addPic:'Add picture',save:'Save',del:'Delete',cancel:'Cancel',close:'Close',settings:'Settings',lang:'Language',defRemind:'Default reminder (days before)',subjects:'Subjects',addSub:'Add subject',newSub:'New subject',exp:'Export backup',imp:'Import backup',empty:'No homework here. Add your first one.',banner:'{n} homework need attention',quota:'Storage is full. Delete some pictures or export a backup.',confirm:'Delete this homework?',confirmSub:'Delete this subject?',bad:'Enter a title and a send date.',badFile:'This file is not a valid backup.',edit:'Edit homework',shown:'Showing {d}. Tap the day again to clear.',finished:'Finished',given:'Given',doneOn:'Finished',undo:'Undo',restore:'Restore',clear:'Clear finished',confirmClear:'Delete all finished homework permanently?',givenDate:'Given date (when the teacher gave it)',noFinished:'No finished homework yet.',noDay:'Nothing due on this day.',noSave:'Could not save. Storage may be full, or this page is opened in a view that blocks saving.'},
-th:{app:'การบ้าน',list:'รายการ',cal:'ปฏิทิน',all:'ทุกวิชา',add:'เพิ่มการบ้าน',today:'ส่งวันนี้',tomorrow:'ส่งพรุ่งนี้',inDays:'ส่งอีก {n} วัน',overdue:'เลยกำหนด {n} วัน',title:'ชื่องาน',subject:'วิชา',due:'วันส่ง',priority:'ความสำคัญ',high:'สูง',med:'ปานกลาง',low:'ต่ำ',remind:'เตือนล่วงหน้า (วัน)',notes:'บันทึก',pics:'รูปภาพ',addPic:'เพิ่มรูป',save:'บันทึก',del:'ลบ',cancel:'ยกเลิก',close:'ปิด',settings:'ตั้งค่า',lang:'ภาษา',defRemind:'เตือนล่วงหน้าเริ่มต้น (วัน)',subjects:'วิชา',addSub:'เพิ่มวิชา',newSub:'วิชาใหม่',exp:'ส่งออกข้อมูลสำรอง',imp:'นำเข้าข้อมูลสำรอง',empty:'ยังไม่มีการบ้าน เพิ่มงานแรกได้เลย',banner:'มีการบ้าน {n} งานที่ต้องรีบทำ',quota:'พื้นที่เก็บข้อมูลเต็ม ลบรูปบางส่วนหรือส่งออกข้อมูลสำรองก่อน',confirm:'ลบการบ้านนี้?',confirmSub:'ลบวิชานี้?',bad:'กรอกชื่องานและวันส่งก่อน',badFile:'ไฟล์นี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง',edit:'แก้ไขการบ้าน',shown:'กำลังแสดง {d} แตะวันเดิมอีกครั้งเพื่อล้าง',finished:'เสร็จแล้ว',given:'ได้รับ',doneOn:'เสร็จเมื่อ',undo:'ย้อนกลับ',restore:'นำกลับ',clear:'ล้างงานที่เสร็จแล้ว',confirmClear:'ลบการบ้านที่เสร็จแล้วทั้งหมดอย่างถาวร?',givenDate:'วันที่ได้รับ (วันที่ครูสั่ง)',noFinished:'ยังไม่มีการบ้านที่เสร็จแล้ว',noDay:'ไม่มีงานที่ส่งในวันนี้',noSave:'บันทึกไม่ได้ พื้นที่อาจเต็ม หรือหน้านี้เปิดในโหมดที่ไม่อนุญาตให้บันทึก'}
+en:{app:'Homework Tracker',list:'List',cal:'Calendar',all:'All subjects',add:'Add homework',today:'Due today',tomorrow:'Due tomorrow',inDays:'Due in {n} days',overdue:'Overdue {n} days',title:'Title',subject:'Subject',due:'Send date',priority:'Priority',high:'High',med:'Medium',low:'Low',remind:'Remind me (days before)',notes:'Notes',pics:'Pictures',addPic:'Add picture',save:'Save',del:'Delete',cancel:'Cancel',close:'Close',settings:'Settings',lang:'Language',defRemind:'Default reminder (days before)',subjects:'Subjects',addSub:'Add subject',newSub:'New subject',exp:'Export backup',imp:'Import backup',empty:'No homework here. Add your first one.',banner:'{n} homework need attention',quota:'Storage is full. Delete some pictures or export a backup.',confirm:'Delete this homework?',confirmSub:'Delete this subject?',bad:'Enter a title and a send date.',badFile:'This file is not a valid backup.',edit:'Edit homework',shown:'Showing {d}. Tap the day again to clear.',finished:'Finished',given:'Given',doneOn:'Finished',undo:'Undo',restore:'Restore',clear:'Clear finished',confirmClear:'Delete all finished homework permanently?',givenDate:'Given date',noFinished:'No finished homework yet.',noDay:'Nothing due on this day.',noSave:'Could not save. Storage may be full, or this page is opened in a view that blocks saving.',foot:'Made by Patt using Claude',sort:'Sort',sAuto:'Auto',sDue:'Due date',sGiven:'Given date (newest)',sGivenOld:'Given date (oldest)',sPrio:'Priority (high first)',sDone:'Finished time',search:'Search…',noMatch:'No homework matches your search.'},
+th:{app:'ติดตามการบ้าน',list:'รายการ',cal:'ปฏิทิน',all:'ทุกวิชา',add:'เพิ่มการบ้าน',today:'ส่งวันนี้',tomorrow:'ส่งพรุ่งนี้',inDays:'ส่งอีก {n} วัน',overdue:'เลยกำหนด {n} วัน',title:'ชื่องาน',subject:'วิชา',due:'วันส่ง',priority:'ความสำคัญ',high:'สูง',med:'ปานกลาง',low:'ต่ำ',remind:'เตือนล่วงหน้า (วัน)',notes:'บันทึก',pics:'รูปภาพ',addPic:'เพิ่มรูป',save:'บันทึก',del:'ลบ',cancel:'ยกเลิก',close:'ปิด',settings:'ตั้งค่า',lang:'ภาษา',defRemind:'เตือนล่วงหน้าเริ่มต้น (วัน)',subjects:'วิชา',addSub:'เพิ่มวิชา',newSub:'วิชาใหม่',exp:'ส่งออกข้อมูลสำรอง',imp:'นำเข้าข้อมูลสำรอง',empty:'ยังไม่มีการบ้าน เพิ่มงานแรกได้เลย',banner:'มีการบ้าน {n} งานที่ต้องรีบทำ',quota:'พื้นที่เก็บข้อมูลเต็ม ลบรูปบางส่วนหรือส่งออกข้อมูลสำรองก่อน',confirm:'ลบการบ้านนี้?',confirmSub:'ลบวิชานี้?',bad:'กรอกชื่องานและวันส่งก่อน',badFile:'ไฟล์นี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง',edit:'แก้ไขการบ้าน',shown:'กำลังแสดง {d} แตะวันเดิมอีกครั้งเพื่อล้าง',finished:'เสร็จแล้ว',given:'ได้รับ',doneOn:'เสร็จเมื่อ',undo:'ย้อนกลับ',restore:'นำกลับ',clear:'ล้างงานที่เสร็จแล้ว',confirmClear:'ลบการบ้านที่เสร็จแล้วทั้งหมดอย่างถาวร?',givenDate:'วันที่ได้รับ',noFinished:'ยังไม่มีการบ้านที่เสร็จแล้ว',noDay:'ไม่มีงานที่ส่งในวันนี้',noSave:'บันทึกไม่ได้ พื้นที่อาจเต็ม หรือหน้านี้เปิดในโหมดที่ไม่อนุญาตให้บันทึก',foot:'สร้างโดย Patt ด้วย Claude',sort:'เรียง',sAuto:'อัตโนมัติ',sDue:'วันส่ง',sGiven:'วันที่ได้รับ (ใหม่สุด)',sGivenOld:'วันที่ได้รับ (เก่าสุด)',sPrio:'ความสำคัญ (สูงก่อน)',sDone:'เวลาที่ทำเสร็จ',search:'ค้นหา…',noMatch:'ไม่พบการบ้านที่ตรงกับคำค้นหา'}
 };
 let S;
 function fresh(){return{v:2,lang:'en',remind:1,subjects:DEF.map((n,i)=>({id:i===DEF.length-1?'others':'s'+i,n:{en:n[0],th:n[1]},c:i===DEF.length-1?'#adb5bd':PAL[i%PAL.length]})),tasks:[]}}
@@ -102,39 +114,55 @@ const loc=()=>S.lang==='th'?'th-TH-u-ca-gregory':'en-GB';
 const sn=s=>!s?'—':typeof s.n==='string'?s.n:(s.n[S.lang]||s.n.en);
 const dl=t=>Math.round((new Date(t.due+'T00:00')-new Date(iso(new Date())+'T00:00'))/864e5);
 const key=t=>dl(t)-t.p*2; // lower = more urgent: days left minus priority bonus
-const PC=['#8d8d98','#fcbf49','#e5383b'];
+const PC=['#4ade80','#facc15','#e5383b']; // low=green, medium=yellow, high=red
+const flag=p=>{const n=[T('low'),T('med'),T('high')][p];return `<svg class="flag" viewBox="0 0 24 24" role="img" aria-label="${n}"><title>${n}</title><path d="M5 21V4" stroke="${PC[p]}" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M5 4h13l-3 4 3 4H5z" fill="${PC[p]}"/></svg>`};
 let view='list',filt='',selDay=iso(new Date()),cm=new Date();cm.setDate(1);let draft=[];
 
 function dueLbl(t){const d=dl(t);return d===0?T('today'):d===1?T('tomorrow'):d<0?T('overdue').replace('{n}',-d):T('inDays').replace('{n}',d)}
 let pend={};
 const act=t=>!t.done||pend[t.id];
 const fl=t=>!filt||t.s===filt;
-function sorted(){return S.tasks.filter(t=>fl(t)&&act(t)).sort((a,b)=>key(a)-key(b))}
-function finished(){return S.tasks.filter(t=>t.done&&fl(t)).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0))}
+let sortL='auto',sortF='givenNew',qs='';
+const byDue=(a,b)=>a.due.localeCompare(b.due);
+const byAdded=(a,b)=>(b.added||'').localeCompare(a.added||'');
+const SORT={auto:(a,b)=>key(a)-key(b),due:(a,b)=>byDue(a,b)||b.p-a.p,given:(a,b)=>byAdded(a,b)||byDue(a,b),prio:(a,b)=>b.p-a.p||byDue(a,b)};
+const SORTF={givenNew:(a,b)=>byAdded(a,b)||(b.doneAt||0)-(a.doneAt||0),givenOld:(a,b)=>-byAdded(a,b)||(b.doneAt||0)-(a.doneAt||0),done:(a,b)=>(b.doneAt||0)-(a.doneAt||0),prio:(a,b)=>b.p-a.p||byAdded(a,b)};
+const hit=t=>{const k=qs.trim().toLowerCase();if(!k)return true;const s=S.subjects.find(x=>x.id===t.s);
+ return (t.title+' '+(t.notes||'')+' '+(s?(typeof s.n==='string'?s.n:s.n.en+' '+s.n.th):'')).toLowerCase().includes(k)};
+function sorted(){return S.tasks.filter(t=>fl(t)&&act(t)&&hit(t)).sort(SORT[sortL])}
+function finished(){return S.tasks.filter(t=>t.done&&fl(t)&&hit(t)).sort(SORTF[sortF])}
+const SORT_L=[['auto','sAuto'],['due','sDue'],['given','sGiven'],['prio','sPrio']];
+const SORT_F=[['givenNew','sGiven'],['givenOld','sGivenOld'],['done','sDone'],['prio','sPrio']];
+function barHtml(){const fin=view==='fin',o=fin?SORT_F:SORT_L,cur=fin?sortF:sortL;
+ return `<div class="bar"><input id="srch" type="search" placeholder="${T('search')}" aria-label="${T('search')}" value="${esc(qs)}" oninput="qs=this.value;renderList()"><select aria-label="${T('sort')}" onchange="${fin?'sortF':'sortL'}=this.value;renderList()">${o.map(([v,k])=>`<option value="${v}" ${v===cur?'selected':''}>${T('sort')}: ${T(k)}</option>`).join('')}</select></div><div id="lst"></div>`}
+function renderList(){const el=$('#lst');if(!el)return;
+ if(view==='fin'){const f=finished();
+  el.innerHTML=`<div class="hd"><span>${f.length}</span>${f.length?`<button onclick="clearFin()">${T('clear')}</button>`:''}</div>`+(f.length?f.map(finCard).join(''):`<div class="empty">${qs.trim()?T('noMatch'):T('noFinished')}</div>`)}
+ else{const l=sorted();el.innerHTML=l.length?l.map(card).join(''):`<div class="empty">${qs.trim()?T('noMatch'):T('empty')}</div>`}}
 
 function render(){
  document.documentElement.lang=S.lang;
  const need=S.tasks.filter(t=>!t.done&&dl(t)<=t.r).length;
- let h=`<header><h1>${T('app')} <b>•</b></h1><button class="pri" onclick="openEdit()">+ ${T('add')}</button><button onclick="openSet()" aria-label="${T('settings')}">⚙</button></header>`;
+ let h=`<header><h1>${T('app')}</h1><button class="pri" onclick="openEdit()">+ ${T('add')}</button><button onclick="openSet()" aria-label="${T('settings')}">⚙</button></header>`;
  if(need)h+=`<div class="banner">${T('banner').replace('{n}',need)}</div>`;
  h+=`<div class="tabs"><button class="${view==='list'?'on':''}" onclick="view='list';render()">${T('list')}</button><button class="${view==='cal'?'on':''}" onclick="view='cal';render()">${T('cal')}</button><button class="${view==='fin'?'on':''}" onclick="view='fin';render()">${T('finished')}</button><select onchange="filt=this.value;render()"><option value="">${T('all')}</option>${S.subjects.map(s=>`<option value="${s.id}" ${filt===s.id?'selected':''}>${esc(sn(s))}</option>`).join('')}</select></div>`;
- if(view==='fin'){const f=finished();
-  h+=`<div class="hd"><span>${f.length}</span>${f.length?`<button onclick="clearFin()">${T('clear')}</button>`:''}</div>`;
-  h+=f.length?f.map(finCard).join(''):`<div class="empty">${T('noFinished')}</div>`}
- else if(view==='cal'){h+=calHtml();const day=S.tasks.filter(t=>t.due===selDay&&act(t)&&fl(t));
+ if(view==='cal'){h+=calHtml();const day=S.tasks.filter(t=>t.due===selDay&&act(t)&&fl(t));
   h+=day.length?day.map(card).join(''):`<div class="empty">${T('noDay')}</div>`}
- else{const list=sorted();h+=list.length?list.map(card).join(''):`<div class="empty">${T('empty')}</div>`}
- $('#app').innerHTML=h;
+ else h+=barHtml();
+ h+=`<footer class="foot">${T('foot')}</footer>`;
+ const ae=document.activeElement,had=ae&&ae.id==='srch',pos=had?ae.selectionStart:0;
+ $('#app').innerHTML=h;renderList();
+ if(had){const i=$('#srch');i.focus();i.setSelectionRange(pos,pos)}
 }
 function card(t){
  const s=S.subjects.find(x=>x.id===t.s),d=dl(t);
  const pn=!!(t.done&&pend[t.id]),cls=pn?'done':d<0?'over':d<=t.r?'soon':'';
- return `<div class="card ${cls}" onclick="openEdit('${t.id}')">
+ return `<div class="card ${cls}" ${pn?'':`onclick="openEdit('${t.id}')"`}>
  <input type="checkbox" ${t.done?'checked':''} onclick="event.stopPropagation()" onchange="toggle('${t.id}')" aria-label="done">
  <div class="body"><div class="tt">${esc(t.title)}</div>
- <div class="meta"><span class="tag" style="background:${s?s.c:'#888'}">${esc(sn(s))}</span><span>${dueLbl(t)} · ${fmt(t.due)}</span><span>${T('given')}: ${fmt(t.added)}</span><span class="dot" style="background:${PC[t.p]}" title="${[T('low'),T('med'),T('high')][t.p]}"></span></div>
+ <div class="meta"><span class="tag" style="background:${s?s.c:'#888'}">${esc(sn(s))}</span><span>${dueLbl(t)} · ${fmt(t.due)}</span><span>${T('given')}: ${fmt(t.added)}</span></div>
  ${t.notes?`<div class="note">${esc(t.notes)}</div>`:''}
- ${t.imgs&&t.imgs.length?`<div class="thumbs">${t.imgs.slice(0,3).map(i=>`<img src="${i}" alt="">`).join('')}</div>`:''}</div></div>`;
+ ${t.imgs&&t.imgs.length?`<div class="thumbs">${t.imgs.slice(0,3).map(i=>`<img src="${i}" alt="">`).join('')}</div>`:''}</div>${flag(t.p)}</div>`;
 }
 function toggle(id){const t=S.tasks.find(x=>x.id===id);
  if(pend[id]){clearTimeout(pend[id]);delete pend[id];t.done=false;delete t.doneAt}
@@ -165,20 +193,20 @@ function calHtml(){
 function mv(n){cm.setMonth(cm.getMonth()+n);render()}
 function pick(k){selDay=k;render()}
 
-function openEdit(id){
+function openEdit(id){if(id&&pend[id])return;
  const t=id?S.tasks.find(x=>x.id===id):{title:'',s:S.subjects[0]?.id,due:iso(new Date()),added:iso(new Date()),p:1,r:S.remind,notes:'',imgs:[]};
  draft=(t.imgs||[]).slice();
- $('#dlg').innerHTML=`<h2>${id?T('edit'):T('add')}</h2>
- <label>${T('title')}</label><input id="f-t" value="${esc(t.title)}">
+ $('#dlg').innerHTML=`<h2 ${id?'tabindex="-1" autofocus':''}>${id?T('edit'):T('add')}</h2>
+ <label>${T('title')}</label><input id="f-t" value="${esc(t.title)}" ${id?'':'autofocus'}>
  <div class="row"><div><label>${T('subject')}</label><select id="f-s">${S.subjects.map(s=>`<option value="${s.id}" ${s.id===t.s?'selected':''}>${esc(sn(s))}</option>`).join('')}</select></div>
- <div><label>${T('due')}</label><input id="f-d" type="date" value="${t.due}"></div></div>
- <label>${T('givenDate')}</label><input id="f-a" type="date" value="${t.added}">
+ <div><label>${T('givenDate')}</label><input id="f-a" type="date" value="${t.added}"></div></div>
+ <label>${T('due')}</label><input id="f-d" type="date" value="${t.due}">
  <div class="row"><div><label>${T('priority')}</label><select id="f-p">${[T('low'),T('med'),T('high')].map((x,i)=>`<option value="${i}" ${i===t.p?'selected':''}>${x}</option>`).join('')}</select></div>
  <div><label>${T('remind')}</label><input id="f-r" type="number" min="0" max="60" value="${t.r}"></div></div>
  <label>${T('notes')}</label><textarea id="f-n" rows="3">${esc(t.notes)}</textarea>
  <label>${T('pics')}</label><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div class="imgs" id="f-i"></div>
  <div class="acts">${id?`<button onclick="del('${id}')">${T('del')}</button>`:''}<span class="sp"></span><button onclick="$('#dlg').close()">${T('cancel')}</button><button class="pri" onclick="saveTask('${id||''}')">${T('save')}</button></div>`;
- drawImgs();$('#dlg').showModal();
+ drawImgs();$('#dlg').showModal();if(!id)$('#f-t').focus();
 }
 function drawImgs(){$('#f-i').innerHTML=draft.map((s,i)=>`<div><img src="${s}" alt=""><button onclick="draft.splice(${i},1);drawImgs()" aria-label="remove">×</button></div>`).join('')}
 const shrink=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(f)});
@@ -221,6 +249,7 @@ async function boot(){
  try{navigator.storage.persist()}catch(e){}
  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+['dlg','cfm'].forEach(i=>{const d=document.getElementById(i);d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})});
 boot();
 </script>
 </body>
