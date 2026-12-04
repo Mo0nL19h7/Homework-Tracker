@@ -9,10 +9,10 @@
 <style>
 :root{color-scheme:dark;--bg:#0d0d0f;--s:#17171a;--s2:#222227;--t:#ececef;--m:#8d8d98;--r:#e5383b;--b:#2b2b31}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 system-ui,"Noto Sans Thai",Sarabun,sans-serif}
-#app{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+body{margin:0;background:var(--bg);color:var(--t);font:calc(15px*var(--fz,1))/1.5 system-ui,"Noto Sans Thai",Sarabun,sans-serif}
+#app{max-width:1100px;margin:0 auto;padding:16px 16px 64px}
 header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-h1{font-size:19px;margin:0;flex:1;min-width:0;font-weight:700}
+h1{font-size:calc(19px*var(--fz,1));margin:0;flex:1;min-width:0;font-weight:700}
 h1 b{color:var(--r)}
 button,select,input,textarea{font:inherit;color:inherit;background:var(--s2);border:1px solid var(--b);border-radius:8px;padding:8px 10px}
 button{cursor:pointer}
@@ -20,36 +20,38 @@ button:hover,button:focus-visible,input:focus-visible,select:focus-visible,texta
 .pri{background:var(--r);border-color:var(--r);color:#fff}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
 .tabs button.on{border-color:var(--r);color:var(--r)}
-.tabs select{flex:1 1 140px;min-width:0}
-.banner{background:rgba(229,56,59,.12);border:1px solid var(--r);color:#ff8a8c;border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.tabs button{flex:1 1 auto;white-space:nowrap}
+.tabs select{flex:1 1 100%;min-width:0}
+@media(min-width:600px){.tabs select{flex:0 0 220px}}
+.banner{background:var(--ra12);border:1px solid var(--r);color:#ff8a8c;border-radius:10px;padding:8px 12px;margin-bottom:10px}
 .card{display:flex;gap:10px;background:var(--s);border:1px solid var(--b);border-left:4px solid var(--b);border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
-.card.soon{border-left-color:var(--r);background:rgba(229,56,59,.07)}
-.card.over{border-color:var(--r);background:rgba(229,56,59,.17)}
+.card.soon{border-left-color:var(--r);background:var(--ra07)}
+.card.over{border-color:var(--r);background:var(--ra17)}
 .card.done{opacity:.45}
 .card.done .tt{text-decoration:line-through}
 .body{flex:1;min-width:0}
 .tt{font-weight:600;overflow-wrap:anywhere}
-.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--m)}
-.tag{padding:1px 9px;border-radius:99px;font-size:12px;color:#000;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:calc(13px*var(--fz,1));color:var(--m)}
+.tag{padding:1px 9px;border-radius:99px;font-size:calc(12px*var(--fz,1));color:#000;font-weight:600}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.note{font-size:13px;color:var(--m);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:calc(13px*var(--fz,1));color:var(--m);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .thumbs{display:flex;gap:6px;margin-top:6px}
 .thumbs img{width:54px;height:54px;object-fit:cover;border-radius:6px}
 input[type=checkbox]{accent-color:var(--r);width:20px;height:20px;margin-top:2px;padding:0}
 .cal{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .cal b{flex:1;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:12px}
-.grid div{text-align:center;padding:7px 0;border-radius:8px;background:var(--s);font-size:14px;cursor:pointer;border:1px solid transparent;min-height:46px}
-.grid .h{background:none;color:var(--m);cursor:default;font-size:12px;min-height:0}
+.grid div{text-align:center;padding:7px 0;border-radius:8px;background:var(--s);font-size:calc(14px*var(--fz,1));cursor:pointer;border:1px solid transparent;min-height:46px}
+.grid .h{background:none;color:var(--m);cursor:default;font-size:calc(12px*var(--fz,1));min-height:0}
 .grid .e{background:none;cursor:default}
 .grid .td{border-color:var(--m)}
 .grid .sel{border-color:var(--r);color:var(--r)}
-.grid small{display:block;color:var(--r);font-size:10px;line-height:12px}
+.grid small{display:block;color:var(--r);font-size:calc(10px*var(--fz,1));line-height:12px}
 .empty{text-align:center;color:var(--m);padding:32px 0}
 dialog{background:var(--s);color:var(--t);border:1px solid var(--b);border-radius:14px;width:min(520px,94vw);max-height:92vh;padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.72)}
-dialog h2{margin:0 0 4px;font-size:18px}
-label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+dialog h2{margin:0 0 4px;font-size:calc(18px*var(--fz,1))}
+label{display:block;font-size:calc(13px*var(--fz,1));color:var(--m);margin:10px 0 4px}
 dialog input:not([type=color]),dialog select,dialog textarea{width:100%}
 .row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts .sp{flex:1}
@@ -59,18 +61,18 @@ dialog input:not([type=color]),dialog select,dialog textarea{width:100%}
 .imgs button{position:absolute;top:3px;right:3px;padding:0 7px;line-height:20px}
 .sub{display:flex;gap:6px;margin-bottom:6px}
 .sub input[type=color]{width:42px;padding:2px;flex:none}
-.sub input:first-child{flex:1}
+.sub input:not([type=color]){flex:1}
 .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:4px;min-height:7px}
 .dots i{width:7px;height:7px;border-radius:50%;display:block}
-.dots em{font-style:normal;font-size:9px;line-height:7px;color:var(--m)}
+.dots em{font-style:normal;font-size:calc(9px*var(--fz,1));line-height:7px;color:var(--m)}
 .hd{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.hd span{flex:1;color:var(--m);font-size:13px}
+.hd span{flex:1;color:var(--m);font-size:calc(13px*var(--fz,1))}
 .btns{display:flex;gap:6px;margin-top:8px}
-.sec{color:var(--m);font-size:13px;margin:12px 0 6px}
+.sec{color:var(--m);font-size:calc(13px*var(--fz,1));margin:12px 0 6px}
 html,body{overflow-x:hidden}
 .pri{white-space:nowrap}
 .flag{flex:none;width:24px;height:24px}
-.foot{position:fixed;left:0;right:0;bottom:0;z-index:1;margin:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--b);text-align:center;color:var(--m);font-size:12px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:1;margin:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--b);text-align:center;color:var(--m);font-size:calc(12px*var(--fz,1))}
 dialog{max-width:94vw}
 dialog h2{outline:none}
 input[type=checkbox]{flex:none}
@@ -81,16 +83,16 @@ input[type=date],input[type=number],.sub input{min-width:0}
 .card.done{cursor:default}
 .sum{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.ch{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--s2);border:1px solid var(--b)}
+.ch{font-size:calc(13px*var(--fz,1));padding:2px 10px;border-radius:99px;background:var(--s2);border:1px solid var(--b)}
 .ch b{margin-left:4px}
 .ch.bad{border-color:var(--r);color:#ff8a8c}
 .prog{height:8px;background:var(--s2);border-radius:99px;overflow:hidden;margin-bottom:6px}
 .prog i{display:block;height:100%;background:var(--r)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .stats div{background:var(--s);border:1px solid var(--b);border-radius:12px;padding:10px 12px}
-.stats b{display:block;font-size:22px;overflow-wrap:anywhere}
-.stats span{font-size:12px;color:var(--m)}
-.brow{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.stats b{display:block;font-size:calc(22px*var(--fz,1));overflow-wrap:anywhere}
+.stats span{font-size:calc(12px*var(--fz,1));color:var(--m)}
+.brow{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:calc(13px*var(--fz,1))}
 .brow span{flex:0 0 38%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .brow .tr{flex:1;min-width:0}
 .brow i{display:block;height:10px;border-radius:99px;min-width:4px}
@@ -98,16 +100,47 @@ input[type=date],input[type=number],.sub input{min-width:0}
 .wk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .wk label{margin:0;position:relative}
 dialog .wk input{position:absolute;opacity:0;width:0;height:0;margin:0;padding:0;border:0}
-.wk span{display:block;padding:6px 10px;border:1px solid var(--b);border-radius:99px;background:var(--s2);color:var(--t);font-size:13px;cursor:pointer}
+.wk span{display:block;padding:6px 10px;border:1px solid var(--b);border-radius:99px;background:var(--s2);color:var(--t);font-size:calc(13px*var(--fz,1));cursor:pointer}
 .wk input:checked+span{background:var(--r);border-color:var(--r);color:#fff}
 .thumbs img,.imgs img{cursor:zoom-in}
 #vw{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;padding:0;border:0;border-radius:0;background:rgba(0,0,0,.95);overflow:hidden;touch-action:none}
 .vs{position:absolute;inset:0;overflow:hidden;touch-action:none}
 .tk{display:flex;gap:16px;height:100%;will-change:transform}
-.vp{flex:0 0 100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vp{flex:0 0 100%;box-sizing:border-box;padding:0 16px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .vp img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none}
-.vc{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;z-index:2;color:#fff;font-size:14px}
-.vx{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;z-index:2;font-size:22px;line-height:1;padding:6px 12px}
+.vc{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;z-index:2;color:#fff;font-size:calc(14px*var(--fz,1))}
+.vx{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:12px;z-index:2;font-size:calc(22px*var(--fz,1));line-height:1;padding:6px 12px}
+button:disabled{opacity:.3;cursor:default}
+.grp{border:1px solid var(--b);border-radius:10px;margin:8px 0;padding:0 10px}
+.grp>summary{cursor:pointer;padding:8px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:'▾';color:var(--m)}
+.grp[open]>summary::after{content:'▴'}
+.grp[open]{padding-bottom:8px}
+.tg{display:flex;align-items:center;gap:8px;color:var(--t);font-size:calc(14px*var(--fz,1));margin:8px 0 0}
+dialog input[type=checkbox]{width:20px;height:20px;flex:none;padding:0}
+.compact .card{padding:6px 10px;margin-bottom:5px}
+.compact .thumbs img{width:40px!important;height:40px!important}
+.compact .meta{font-size:calc(12px*var(--fz,1))}
+@media(min-width:700px){
+.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 10px;align-items:start}
+.card .body{display:contents}
+.card>input[type=checkbox]{grid-column:1;grid-row:1/span 4}
+.card .tt,.card .meta,.card .note{grid-column:2}
+.card .thumbs{grid-column:3;grid-row:1/span 4;margin:0;align-self:center;justify-content:flex-end;flex-wrap:wrap;max-width:340px}
+.card .thumbs img{width:64px;height:64px}
+.card>.flag{grid-column:4;grid-row:1/span 4}
+.card.fc{grid-template-columns:minmax(0,1fr) auto}
+.card.fc .tt,.card.fc .meta,.card.fc .note,.card.fc .btns{grid-column:1}
+.card.fc .thumbs{grid-column:2}
+}
+.sub button{padding:4px 8px}
+dialog{padding:12px}
+dialog h2{margin:0 0 2px;font-size:calc(17px*var(--fz,1))}
+dialog label{margin:6px 0 2px}
+dialog input:not([type=checkbox]),dialog select,dialog textarea{padding:6px 8px}
+.acts{margin-top:10px}
+.imgs img{width:72px;height:72px}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
 </style>
 </head>
@@ -120,8 +153,8 @@ dialog .wk input{position:absolute;opacity:0;width:0;height:0;margin:0;padding:0
 const DEF=[["Thai","ภาษาไทย"],["Math","คณิตศาสตร์"],["Applied Math","คณิตศาสตร์ประยุกต์"],["Science","วิทยาศาสตร์"],["Energy and Environmental","พลังงานและสิ่งแวดล้อม"],["Physics","ฟิสิกส์"],["English","ภาษาอังกฤษ"],["Everyday English","อังกฤษในชีวิตประจำวัน"],["Social Studies","สังคมศึกษา"],["History","ประวัติศาสตร์"],["Chinese","ภาษาจีน"],["Career","อาชีพ"],["Music","ดนตรี"],["Art","ศิลปะ"],["PE","พลศึกษา"],["Anti-Corruption Education","ต้านทุจริตศึกษา"],["Christianity","คริสต์ศาสนา"],["Design and Technology","การออกแบบและเทคโนโลยี"],["Others","อื่น ๆ"]];
 const PAL=['#e5383b','#f77f00','#fcbf49','#9ef01a','#38b000','#06d6a0','#00b4d8','#4895ef','#4361ee','#7b2cbf','#c77dff','#f72585','#ff758f','#a98467','#adb5bd','#2ec4b6','#ff9f1c','#ef476f'];
 const L={
-en:{app:'Homework Tracker',list:'List',cal:'Calendar',all:'All subjects',add:'Add homework',today:'Due today',tomorrow:'Due tomorrow',inDays:'Due in {n} days',overdue:'Overdue {n} days',title:'Title',subject:'Subject',due:'Send date',priority:'Priority',high:'High',med:'Medium',low:'Low',remind:'Remind me (days before)',notes:'Notes',pics:'Pictures',addPic:'Add picture',save:'Save',del:'Delete',cancel:'Cancel',close:'Close',settings:'Settings',lang:'Language',defRemind:'Default reminder (days before)',subjects:'Subjects',addSub:'Add subject',newSub:'New subject',exp:'Export backup',imp:'Import backup',empty:'No homework here. Add your first one.',banner:'{n} homework need attention',quota:'Storage is full. Delete some pictures or export a backup.',confirm:'Delete this homework?',confirmSub:'Delete this subject?',bad:'Enter a title and a send date.',badFile:'This file is not a valid backup.',edit:'Edit homework',shown:'Showing {d}. Tap the day again to clear.',finished:'Finished',given:'Given',doneOn:'Finished',undo:'Undo',restore:'Restore',clear:'Clear finished',confirmClear:'Delete all finished homework permanently?',givenDate:'Given date',noFinished:'No finished homework yet.',noDay:'Nothing due on this day.',noSave:'Could not save. Storage may be full, or this page is opened in a view that blocks saving.',foot:'Made by Patt using Claude',sort:'Sort',sAuto:'Auto',sDue:'Due date',sGiven:'Given date (newest)',sGivenOld:'Given date (oldest)',sPrio:'Priority (high first)',sDone:'Finished time',search:'Search…',noMatch:'No homework matches your search.',gOver:'Overdue',gToday:'Today',gWeek:'Next 7 days',gLater:'Later',weekDone:'Finished this week',stats:'Stats',period:'Period',pWeek:'This week',pMonth:'This month',pAll:'All time',sFin:'Finished',sOnTime:'Finished on time',sStreak:'Days with nothing overdue',sBusy:'Most homework given',sBySub:'Finished per subject',sNone:'No finished homework in this period.',repeat:'Repeat',rNone:'No repeat',rd:'Daily',rw:'Weekly',rm:'Monthly',repEnd:'Repeat until (optional)'},
-th:{app:'ติดตามการบ้าน',list:'รายการ',cal:'ปฏิทิน',all:'ทุกวิชา',add:'เพิ่มการบ้าน',today:'ส่งวันนี้',tomorrow:'ส่งพรุ่งนี้',inDays:'ส่งอีก {n} วัน',overdue:'เลยกำหนด {n} วัน',title:'ชื่องาน',subject:'วิชา',due:'วันส่ง',priority:'ความสำคัญ',high:'สูง',med:'ปานกลาง',low:'ต่ำ',remind:'เตือนล่วงหน้า (วัน)',notes:'บันทึก',pics:'รูปภาพ',addPic:'เพิ่มรูป',save:'บันทึก',del:'ลบ',cancel:'ยกเลิก',close:'ปิด',settings:'ตั้งค่า',lang:'ภาษา',defRemind:'เตือนล่วงหน้าเริ่มต้น (วัน)',subjects:'วิชา',addSub:'เพิ่มวิชา',newSub:'วิชาใหม่',exp:'ส่งออกข้อมูลสำรอง',imp:'นำเข้าข้อมูลสำรอง',empty:'ยังไม่มีการบ้าน เพิ่มงานแรกได้เลย',banner:'มีการบ้าน {n} งานที่ต้องรีบทำ',quota:'พื้นที่เก็บข้อมูลเต็ม ลบรูปบางส่วนหรือส่งออกข้อมูลสำรองก่อน',confirm:'ลบการบ้านนี้?',confirmSub:'ลบวิชานี้?',bad:'กรอกชื่องานและวันส่งก่อน',badFile:'ไฟล์นี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง',edit:'แก้ไขการบ้าน',shown:'กำลังแสดง {d} แตะวันเดิมอีกครั้งเพื่อล้าง',finished:'เสร็จแล้ว',given:'ได้รับ',doneOn:'เสร็จเมื่อ',undo:'ย้อนกลับ',restore:'นำกลับ',clear:'ล้างงานที่เสร็จแล้ว',confirmClear:'ลบการบ้านที่เสร็จแล้วทั้งหมดอย่างถาวร?',givenDate:'วันที่ได้รับ',noFinished:'ยังไม่มีการบ้านที่เสร็จแล้ว',noDay:'ไม่มีงานที่ส่งในวันนี้',noSave:'บันทึกไม่ได้ พื้นที่อาจเต็ม หรือหน้านี้เปิดในโหมดที่ไม่อนุญาตให้บันทึก',foot:'สร้างโดย Patt ด้วย Claude',sort:'เรียง',sAuto:'อัตโนมัติ',sDue:'วันส่ง',sGiven:'วันที่ได้รับ (ใหม่สุด)',sGivenOld:'วันที่ได้รับ (เก่าสุด)',sPrio:'ความสำคัญ (สูงก่อน)',sDone:'เวลาที่ทำเสร็จ',search:'ค้นหา…',noMatch:'ไม่พบการบ้านที่ตรงกับคำค้นหา',gOver:'เลยกำหนด',gToday:'วันนี้',gWeek:'7 วันข้างหน้า',gLater:'หลังจากนั้น',weekDone:'เสร็จแล้วในสัปดาห์นี้',stats:'สถิติ',period:'ช่วงเวลา',pWeek:'สัปดาห์นี้',pMonth:'เดือนนี้',pAll:'ทั้งหมด',sFin:'ทำเสร็จแล้ว',sOnTime:'ส่งทันเวลา',sStreak:'วันติดต่อกันที่ไม่มีงานค้าง',sBusy:'วิชาที่ได้งานมากที่สุด',sBySub:'งานที่เสร็จแยกตามวิชา',sNone:'ยังไม่มีงานที่เสร็จในช่วงนี้',repeat:'ทำซ้ำ',rNone:'ไม่ทำซ้ำ',rd:'ทุกวัน',rw:'ทุกสัปดาห์',rm:'ทุกเดือน',repEnd:'ทำซ้ำจนถึง (ไม่บังคับ)'}
+en:{app:'Homework Tracker',list:'List',cal:'Calendar',all:'All subjects',add:'Add homework',today:'Due today',tomorrow:'Due tomorrow',inDays:'Due in {n} days',overdue:'Overdue {n} days',title:'Title',subject:'Subject',due:'Send date',priority:'Priority',high:'High',med:'Medium',low:'Low',remind:'Remind me (days before)',notes:'Notes',pics:'Pictures',addPic:'Add picture',save:'Save',del:'Delete',cancel:'Cancel',close:'Close',settings:'Settings',lang:'Language',defRemind:'Default reminder (days before)',subjects:'Subjects',addSub:'Add subject',newSub:'New subject',exp:'Export backup',imp:'Import backup',empty:'No homework here. Add your first one.',banner:'{n} homework need attention',quota:'Storage is full. Delete some pictures or export a backup.',confirm:'Delete this homework?',confirmSub:'Delete this subject?',bad:'Enter a title and a send date.',badFile:'This file is not a valid backup.',edit:'Edit homework',shown:'Showing {d}. Tap the day again to clear.',finished:'Finished',given:'Given',doneOn:'Finished',undo:'Undo',restore:'Restore',clear:'Clear finished',confirmClear:'Delete all finished homework permanently?',givenDate:'Given date',noFinished:'No finished homework yet.',noDay:'Nothing due on this day.',noSave:'Could not save. Storage may be full, or this page is opened in a view that blocks saving.',foot:'Made by Patt using Claude',sort:'Sort',sAuto:'Auto',sDue:'Due date',sGiven:'Given date (newest)',sGivenOld:'Given date (oldest)',sPrio:'Priority (high first)',sDone:'Finished time',search:'Search…',noMatch:'No homework matches your search.',gOver:'Overdue',gToday:'Today',gWeek:'Next 7 days',gLater:'Later',weekDone:'Finished this week',stats:'Stats',period:'Period',pWeek:'This week',pMonth:'This month',pAll:'All time',sFin:'Finished',sOnTime:'Finished on time',sStreak:'Days with nothing overdue',sBusy:'Most homework given',sBySub:'Finished per subject',sNone:'No finished homework in this period.',repeat:'Repeat',rNone:'No repeat',rd:'Daily',rw:'Weekly',rm:'Monthly',repEnd:'Repeat until (optional)',wkStart:'Calendar week starts on',sun:'Sunday',mon:'Monday',picQ:'Picture quality',qLow:'Low (smaller)',qMed:'Medium',qHigh:'High (larger)',textSize:'Text size',fsS:'Small',fsM:'Medium',fsL:'Large',accent:'Accent color',autoDel:'Auto-delete finished homework after (days, 0 = never)',backup:'Backup and data',wipe:'Delete all homework',wipeQ:'Delete ALL homework permanently? Subjects and settings are kept.',discard:'Discard your changes?',discardBtn:'Discard',keepEdit:'Keep editing',exportFail:'Could not create the backup file.',gGen:'General',gNew:'New homework',gList:'List and cards',dateFmt:'Date format',startTab:'Tab that opens first',defPrio:'Default priority',defSubj:'Subject for new homework',dsFirst:'First subject',dsLast:'Last used subject',oGiven:'Show given date on cards',oNotes:'Show notes on cards',oFlags:'Show priority flags',oCompact:'Compact cards',oHi:'Highlight homework that is due soon or overdue',defSort:'Default sort for the list',oCalFin:'Show finished homework on the calendar',undoT:'Undo time after checking',sec:'s',oConfirm:'Ask before deleting a homework',maxPics:'Maximum pictures per homework',noLimit:'No limit',bkRemind:'Remind me to back up every (days, 0 = off)',bkBanner:'It has been {n} days since your last backup.',bkNow:'Back up now',resetS:'Reset all settings',resetQ:'Reset all settings to default? Your homework and subjects are kept.',resetBtn:'Reset',picLimit:'You can add up to {n} pictures to one homework.'},
+th:{app:'ติดตามการบ้าน',list:'รายการ',cal:'ปฏิทิน',all:'ทุกวิชา',add:'เพิ่มการบ้าน',today:'ส่งวันนี้',tomorrow:'ส่งพรุ่งนี้',inDays:'ส่งอีก {n} วัน',overdue:'เลยกำหนด {n} วัน',title:'ชื่องาน',subject:'วิชา',due:'วันส่ง',priority:'ความสำคัญ',high:'สูง',med:'ปานกลาง',low:'ต่ำ',remind:'เตือนล่วงหน้า (วัน)',notes:'บันทึก',pics:'รูปภาพ',addPic:'เพิ่มรูป',save:'บันทึก',del:'ลบ',cancel:'ยกเลิก',close:'ปิด',settings:'ตั้งค่า',lang:'ภาษา',defRemind:'เตือนล่วงหน้าเริ่มต้น (วัน)',subjects:'วิชา',addSub:'เพิ่มวิชา',newSub:'วิชาใหม่',exp:'ส่งออกข้อมูลสำรอง',imp:'นำเข้าข้อมูลสำรอง',empty:'ยังไม่มีการบ้าน เพิ่มงานแรกได้เลย',banner:'มีการบ้าน {n} งานที่ต้องรีบทำ',quota:'พื้นที่เก็บข้อมูลเต็ม ลบรูปบางส่วนหรือส่งออกข้อมูลสำรองก่อน',confirm:'ลบการบ้านนี้?',confirmSub:'ลบวิชานี้?',bad:'กรอกชื่องานและวันส่งก่อน',badFile:'ไฟล์นี้ไม่ใช่ข้อมูลสำรองที่ถูกต้อง',edit:'แก้ไขการบ้าน',shown:'กำลังแสดง {d} แตะวันเดิมอีกครั้งเพื่อล้าง',finished:'เสร็จแล้ว',given:'ได้รับ',doneOn:'เสร็จเมื่อ',undo:'ย้อนกลับ',restore:'นำกลับ',clear:'ล้างงานที่เสร็จแล้ว',confirmClear:'ลบการบ้านที่เสร็จแล้วทั้งหมดอย่างถาวร?',givenDate:'วันที่ได้รับ',noFinished:'ยังไม่มีการบ้านที่เสร็จแล้ว',noDay:'ไม่มีงานที่ส่งในวันนี้',noSave:'บันทึกไม่ได้ พื้นที่อาจเต็ม หรือหน้านี้เปิดในโหมดที่ไม่อนุญาตให้บันทึก',foot:'สร้างโดย Patt ด้วย Claude',sort:'เรียง',sAuto:'อัตโนมัติ',sDue:'วันส่ง',sGiven:'วันที่ได้รับ (ใหม่สุด)',sGivenOld:'วันที่ได้รับ (เก่าสุด)',sPrio:'ความสำคัญ (สูงก่อน)',sDone:'เวลาที่ทำเสร็จ',search:'ค้นหา…',noMatch:'ไม่พบการบ้านที่ตรงกับคำค้นหา',gOver:'เลยกำหนด',gToday:'วันนี้',gWeek:'7 วันข้างหน้า',gLater:'หลังจากนั้น',weekDone:'เสร็จแล้วในสัปดาห์นี้',stats:'สถิติ',period:'ช่วงเวลา',pWeek:'สัปดาห์นี้',pMonth:'เดือนนี้',pAll:'ทั้งหมด',sFin:'ทำเสร็จแล้ว',sOnTime:'ส่งทันเวลา',sStreak:'วันติดต่อกันที่ไม่มีงานค้าง',sBusy:'วิชาที่ได้งานมากที่สุด',sBySub:'งานที่เสร็จแยกตามวิชา',sNone:'ยังไม่มีงานที่เสร็จในช่วงนี้',repeat:'ทำซ้ำ',rNone:'ไม่ทำซ้ำ',rd:'ทุกวัน',rw:'ทุกสัปดาห์',rm:'ทุกเดือน',repEnd:'ทำซ้ำจนถึง (ไม่บังคับ)',wkStart:'สัปดาห์ในปฏิทินเริ่มวัน',sun:'อาทิตย์',mon:'จันทร์',picQ:'คุณภาพรูปภาพ',qLow:'ต่ำ (ไฟล์เล็ก)',qMed:'ปานกลาง',qHigh:'สูง (ไฟล์ใหญ่)',textSize:'ขนาดตัวอักษร',fsS:'เล็ก',fsM:'กลาง',fsL:'ใหญ่',accent:'สีหลัก',autoDel:'ลบงานที่เสร็จแล้วอัตโนมัติหลังกี่วัน (0 = ไม่ลบ)',backup:'ข้อมูลสำรองและข้อมูล',wipe:'ลบการบ้านทั้งหมด',wipeQ:'ลบการบ้านทั้งหมดอย่างถาวร? วิชาและการตั้งค่าจะยังอยู่',discard:'ทิ้งการแก้ไขที่ทำไว้?',discardBtn:'ทิ้ง',keepEdit:'แก้ไขต่อ',exportFail:'สร้างไฟล์สำรองไม่ได้',gGen:'ทั่วไป',gNew:'การบ้านใหม่',gList:'รายการและการ์ด',dateFmt:'รูปแบบวันที่',startTab:'แท็บที่เปิดก่อน',defPrio:'ความสำคัญเริ่มต้น',defSubj:'วิชาสำหรับการบ้านใหม่',dsFirst:'วิชาแรก',dsLast:'วิชาที่ใช้ล่าสุด',oGiven:'แสดงวันที่ได้รับบนการ์ด',oNotes:'แสดงบันทึกบนการ์ด',oFlags:'แสดงธงความสำคัญ',oCompact:'การ์ดแบบกะทัดรัด',oHi:'ไฮไลต์งานที่ใกล้ส่งหรือเลยกำหนด',defSort:'การเรียงเริ่มต้นของรายการ',oCalFin:'แสดงงานที่เสร็จแล้วในปฏิทิน',undoT:'เวลาย้อนกลับหลังติ๊กเสร็จ',sec:'วิ',oConfirm:'ถามก่อนลบการบ้าน',maxPics:'จำนวนรูปสูงสุดต่อการบ้าน',noLimit:'ไม่จำกัด',bkRemind:'เตือนให้สำรองข้อมูลทุก (วัน, 0 = ปิด)',bkBanner:'ผ่านไป {n} วันแล้วตั้งแต่สำรองข้อมูลครั้งล่าสุด',bkNow:'สำรองเลย',resetS:'รีเซ็ตการตั้งค่าทั้งหมด',resetQ:'รีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้น? การบ้านและวิชาจะยังอยู่',resetBtn:'รีเซ็ต',picLimit:'เพิ่มรูปได้สูงสุด {n} รูปต่อการบ้าน'}
 };
 let S;
 function fresh(){return{v:2,lang:'en',remind:1,subjects:DEF.map((n,i)=>({id:i===DEF.length-1?'others':'s'+i,n:{en:n[0],th:n[1]},c:i===DEF.length-1?'#adb5bd':PAL[i%PAL.length]})),tasks:[]}}
@@ -141,7 +174,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const loc=()=>S.lang==='th'?'th-TH-u-ca-gregory':'en-GB';
-const sn=s=>!s?'—':typeof s.n==='string'?s.n:(s.n[S.lang]||s.n.en);
+const sn=s=>!s?'—':typeof s.n==='string'?s.n:(s.n.th||s.n.en);
 const dl=t=>Math.round((new Date(t.due+'T00:00')-new Date(iso(new Date())+'T00:00'))/864e5);
 const key=t=>dl(t)-t.p*2; // lower = more urgent: days left minus priority bonus
 const PC=['#4ade80','#facc15','#e5383b']; // low=green, medium=yellow, high=red
@@ -192,13 +225,17 @@ function statsHtml(){
  return `<div class="bar"><select aria-label="${T('period')}" onchange="stP=this.value;render()">${[['week','pWeek'],['month','pMonth'],['all','pAll']].map(([v,k])=>`<option value="${v}" ${v===stP?'selected':''}>${T(k)}</option>`).join('')}</select></div>
  <div class="stats"><div><b>${fin.length}</b><span>${T('sFin')}</span></div><div><b>${fin.length?Math.round(ot/fin.length*100)+'%':'-'}</b><span>${T('sOnTime')}</span></div><div><b>${streak(ts)}</b><span>${T('sStreak')}</span></div><div><b>${bs?esc(sn(bs))+' · '+top[1]:'-'}</b><span>${T('sBusy')}</span></div></div>
  <div class="sec">${T('sBySub')}</div>${rows.length?rows.map(([id,n])=>{const sj=S.subjects.find(x=>x.id===id);return `<div class="brow"><span>${esc(sn(sj))}</span><div class="tr"><i style="width:${Math.round(n/mx*100)}%;background:${sj?sj.c:'#888'}"></i></div><em>${n}</em></div>`}).join(''):`<div class="empty">${T('sNone')}</div>`}`}
+function applyTheme(){const st=document.documentElement.style,c=S.ac||'#e5383b',n=parseInt(c.slice(1),16),R=n>>16,G=n>>8&255,B=n&255;
+ st.setProperty('--r',c);[['07',.07],['12',.12],['17',.17],['3',.3]].forEach(([k,a])=>st.setProperty('--ra'+k,`rgba(${R},${G},${B},${a})`));
+ st.setProperty('--fz',{s:.9,m:1,l:1.2}[S.fs||'m']);document.documentElement.classList.toggle('compact',!!S.cc)}
+function purge(){const n=+S.ad||0;if(!n)return;const lim=Date.now()-n*864e5,l=S.tasks.length;S.tasks=S.tasks.filter(t=>!(t.done&&t.doneAt&&t.doneAt<lim&&!pend[t.id]));if(S.tasks.length!==l)save()}
 function render(){
- document.documentElement.lang=S.lang;
+ document.documentElement.lang=S.lang;applyTheme();
  const need=S.tasks.filter(t=>!t.done&&dl(t)<=t.r).length;
  let h=`<header><h1>${T('app')}</h1><button class="pri" onclick="openEdit()">+ ${T('add')}</button><button onclick="openSet()" aria-label="${T('settings')}">⚙</button></header>`;
- if(need)h+=`<div class="banner">${T('banner').replace('{n}',need)}</div>`;
+ h+=bkHtml();if(need&&on('rh'))h+=`<div class="banner">${T('banner').replace('{n}',need)}</div>`;
  h+=`<div class="tabs"><button class="${view==='list'?'on':''}" onclick="view='list';render()">${T('list')}</button><button class="${view==='cal'?'on':''}" onclick="view='cal';render()">${T('cal')}</button><button class="${view==='fin'?'on':''}" onclick="view='fin';render()">${T('finished')}</button><button class="${view==='stats'?'on':''}" onclick="view='stats';render()">${T('stats')}</button>${view==='stats'?'':`<select onchange="filt=this.value;render()"><option value="">${T('all')}</option>${S.subjects.map(s=>`<option value="${s.id}" ${filt===s.id?'selected':''}>${esc(sn(s))}</option>`).join('')}</select>`}</div>`;
- if(view==='cal'){h+=calHtml();const day=S.tasks.filter(t=>t.due===selDay&&act(t)&&fl(t));
+ if(view==='cal'){h+=calHtml();const day=S.tasks.filter(t=>t.due===selDay&&vis(t)&&fl(t));
   h+=day.length?day.map(card).join(''):`<div class="empty">${T('noDay')}</div>`}
  else if(view==='stats')h+=statsHtml();
  else h+=barHtml();
@@ -209,23 +246,32 @@ function render(){
 }
 function card(t){
  const s=S.subjects.find(x=>x.id===t.s),d=dl(t);
- const pn=!!(t.done&&pend[t.id]),cls=pn?'done':d<0?'over':d<=t.r?'soon':'';
+ const pn=!!(t.done&&pend[t.id]),cls=t.done?'done':!on('rh')?'':d<0?'over':d<=t.r?'soon':'';
  return `<div class="card ${cls}" ${pn?'':`onclick="openEdit('${t.id}')"`}>
  <input type="checkbox" ${t.done?'checked':''} onclick="event.stopPropagation()" onchange="toggle('${t.id}')" aria-label="done">
  <div class="body"><div class="tt">${esc(t.title)}</div>
- <div class="meta"><span class="tag" style="background:${s?s.c:'#888'}">${esc(sn(s))}</span><span>${dueLbl(t)} · ${fmt(t.due)}</span><span>${T('given')}: ${fmt(t.added)}</span>${t.rep?`<span>↻ ${T('r'+t.rep.t)}</span>`:''}</div>
- ${t.notes?`<div class="note">${esc(t.notes)}</div>`:''}
- ${t.imgs&&t.imgs.length?`<div class="thumbs">${t.imgs.slice(0,3).map((i,n)=>`<img src="${i}" alt="" onclick="openPic('${t.id}',${n},event)">`).join('')}</div>`:''}</div>${flag(t.p)}</div>`;
+ <div class="meta"><span class="tag" style="background:${s?s.c:'#888'}">${esc(sn(s))}</span><span>${dueLbl(t)} · ${fmt(t.due)}</span>${on('sg')?`<span>${T('given')}: ${fmt(t.added)}</span>`:''}${t.rep?`<span>↻ ${T('r'+t.rep.t)}</span>`:''}</div>
+ ${t.notes&&on('sn')?`<div class="note">${esc(t.notes)}</div>`:''}
+ ${t.imgs&&t.imgs.length?`<div class="thumbs">${t.imgs.slice(0,3).map((i,n)=>`<img src="${i}" alt="" onclick="openPic('${t.id}',${n},event)">`).join('')}</div>`:''}</div>${on('sf')?flag(t.p):''}</div>`;
 }
 function toggle(id){const t=S.tasks.find(x=>x.id===id);
  if(pend[id]){clearTimeout(pend[id]);delete pend[id];t.done=false;delete t.doneAt;unspawn(t)}
  else if(t.done){t.done=false;delete t.doneAt;unspawn(t)}
- else{t.done=true;t.doneAt=Date.now();spawn(t);pend[id]=setTimeout(()=>{delete pend[id];render()},5000)}
+ else{t.done=true;t.doneAt=Date.now();spawn(t);pend[id]=setTimeout(()=>{delete pend[id];render()},(S.ut||5)*1000)}
  save();render()}
-const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString(loc(),{day:'numeric',month:'short'}):'—';
+const on=k=>S[k]!==false;
+const vis=t=>act(t)||(S.cf&&t.done);
+const fmtX=(k,d)=>{const x=new Date(d+'T00:00');return k==='iso'?d:k==='dmy'?String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear():x.toLocaleDateString(loc(),{day:'numeric',month:'short'})};
+const fmt=d=>d?fmtX(S.df||'short',d):'—';
+const defSubj=()=>S.ds==='last'&&S.subjects.some(x=>x.id===S.lu)?S.lu:S.subjects[0]?.id;
+const daysSince=d=>Math.round((new Date(iso(new Date())+'T00:00')-new Date(d+'T00:00'))/864e5);
+function bkHtml(){const n=+S.br||0;if(!n||!S.lb)return '';const k=daysSince(S.lb);return k>=n?`<div class="banner" style="display:flex;gap:8px;align-items:center"><span style="flex:1">${T('bkBanner').replace('{n}',k)}</span><button onclick="exp()">${T('bkNow')}</button></div>`:''}
+function conf(m,y,l){if(S.cd===false)y();else ask(m,y,l)}
+const SETK=['wk','pq','ac','fs','ad','df','st','dp','ds','sg','sn','sf','rh','cc','sd','cf','ut','cd','mp','br'];
+function resetSet(){ask(T('resetQ'),()=>{SETK.forEach(k=>delete S[k]);S.lang='en';S.remind=1;save();render();openSet()},T('resetBtn'))}
 function finCard(t){
  const s=S.subjects.find(x=>x.id===t.s);
- return `<div class="card" onclick="openEdit('${t.id}')"><div class="body"><div class="tt">${esc(t.title)}</div>
+ return `<div class="card fc" onclick="openEdit('${t.id}')"><div class="body"><div class="tt">${esc(t.title)}</div>
  <div class="meta"><span class="tag" style="background:${s?s.c:'#888'}">${esc(sn(s))}</span><span>${T('due')}: ${fmt(t.due)}</span><span>${T('given')}: ${fmt(t.added)}</span><span>${T('doneOn')}: ${t.doneAt?new Date(t.doneAt).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—'}</span><span class="dot" style="background:${PC[t.p]}" title="${[T('low'),T('med'),T('high')][t.p]}"></span></div>
  ${t.notes?`<div class="note" style="white-space:normal">${esc(t.notes)}</div>`:''}
  ${t.imgs&&t.imgs.length?`<div class="thumbs" style="flex-wrap:wrap">${t.imgs.map((i,n)=>`<img src="${i}" alt="" onclick="openPic('${t.id}',${n},event)">`).join('')}</div>`:''}
@@ -242,14 +288,14 @@ function spawn(t){if(!t.rep)return;const due=nextDue(t);if(t.rep.end&&due>t.rep.
  S.tasks.push({id,title:t.title,s:t.s,due,added:iso(new Date()),p:t.p,r:t.r,notes:t.notes,imgs:[],rep:{...t.rep,days:(t.rep.days||[]).slice()},done:false});t.nextId=id}
 function unspawn(t){if(t.nextId){S.tasks=S.tasks.filter(x=>x.id!==t.nextId||x.done);delete t.nextId}}
 function repUI(){const v=$('#f-rt').value;$('#f-rw').style.display=v==='w'?'flex':'none';$('#f-re').style.display=v?'block':'none'}
-function delF(id){ask(T('confirm'),()=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();render()})}
+function delF(id){conf(T('confirm'),()=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();render()})}
 function clearFin(){ask(T('confirmClear'),()=>{S.tasks=S.tasks.filter(t=>!t.done);save();render()})}
 
 function calHtml(){
- const y=cm.getFullYear(),m=cm.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),td=iso(new Date());
- let g='';for(let i=0;i<7;i++)g+=`<div class="h">${new Date(2024,0,7+i).toLocaleDateString(loc(),{weekday:'short'})}</div>`;
+ const y=cm.getFullYear(),m=cm.getMonth(),first=(new Date(y,m,1).getDay()-(S.wk||0)+7)%7,n=new Date(y,m+1,0).getDate(),td=iso(new Date());
+ let g='';for(let i=0;i<7;i++)g+=`<div class="h">${new Date(2024,0,7+(i+(S.wk||0))%7).toLocaleDateString(loc(),{weekday:'short'})}</div>`;
  for(let i=0;i<first;i++)g+='<div class="e"></div>';
- for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),ts=S.tasks.filter(t=>t.due===k&&act(t)&&fl(t));
+ for(let d=1;d<=n;d++){const k=iso(new Date(y,m,d)),ts=S.tasks.filter(t=>t.due===k&&vis(t)&&fl(t));
   g+=`<div class="${k===td?'td':''} ${k===selDay?'sel':''}" onclick="pick('${k}')">${d}<span class="dots">${ts.slice(0,4).map(t=>`<i style="background:${(S.subjects.find(x=>x.id===t.s)||{}).c||'#888'}"></i>`).join('')}${ts.length>4?`<em>+${ts.length-4}</em>`:''}</span></div>`}
  return `<div class="cal"><button onclick="mv(-1)">‹</button><b>${cm.toLocaleDateString(loc(),{month:'long',year:'numeric'})}</b><button onclick="mv(1)">›</button></div><div class="grid">${g}</div>`+
   `<p class="sec">${new Date(selDay+'T00:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})}</p>`;
@@ -257,8 +303,12 @@ function calHtml(){
 function mv(n){cm.setMonth(cm.getMonth()+n);render()}
 function pick(k){selDay=k;render()}
 
+let editSnap=null;
+const formState=()=>{const g=i=>{const e=$(i);return e?e.value:''};return JSON.stringify([g('#f-t'),g('#f-s'),g('#f-a'),g('#f-d'),g('#f-p'),g('#f-r'),g('#f-n'),g('#f-rt'),g('#f-e'),[...document.querySelectorAll('#f-rw input:checked')].map(x=>x.value),draft.map(x=>x.length)])};
+const dirty=()=>editSnap!==null&&formState()!==editSnap;
+function tryClose(){if(dirty())ask(T('discard'),()=>$('#dlg').close(),T('discardBtn'),T('keepEdit'));else $('#dlg').close()}
 function openEdit(id){if(id&&pend[id])return;
- const t=id?S.tasks.find(x=>x.id===id):{title:'',s:S.subjects[0]?.id,due:iso(new Date()),added:iso(new Date()),p:1,r:S.remind,notes:'',imgs:[]};
+ const t=id?S.tasks.find(x=>x.id===id):{title:'',s:defSubj(),due:iso(new Date()),added:iso(new Date()),p:S.dp??1,r:S.remind,notes:'',imgs:[]};
  draft=(t.imgs||[]).slice();
  const rp=t.rep||{t:'',days:[],end:''};
  $('#dlg').innerHTML=`${id?`<h2 tabindex="-1" autofocus>${T('edit')}</h2>`:''}
@@ -271,10 +321,10 @@ function openEdit(id){if(id&&pend[id])return;
  <label>${T('repeat')}</label><select id="f-rt" onchange="repUI()">${[['','rNone'],['d','rd'],['w','rw'],['m','rm']].map(([v,k])=>`<option value="${v}" ${v===rp.t?'selected':''}>${T(k)}</option>`).join('')}</select>
  <div class="wk" id="f-rw">${[0,1,2,3,4,5,6].map(i=>`<label><input type="checkbox" value="${i}" ${(rp.days||[]).includes(i)?'checked':''}><span>${new Date(2024,0,7+i).toLocaleDateString(loc(),{weekday:'short'})}</span></label>`).join('')}</div>
  <div id="f-re"><label>${T('repEnd')}</label><input id="f-e" type="date" value="${esc(rp.end||'')}"></div>
- <label>${T('notes')}</label><textarea id="f-n" rows="3">${esc(t.notes)}</textarea>
+ <label>${T('notes')}</label><textarea id="f-n" rows="2">${esc(t.notes)}</textarea>
  <label>${T('pics')}</label><input type="file" accept="image/*" multiple onchange="addImgs(this)"><div class="imgs" id="f-i"></div>
- <div class="acts">${id?`<button onclick="del('${id}')">${T('del')}</button>`:''}<span class="sp"></span><button onclick="$('#dlg').close()">${T('cancel')}</button><button class="pri" onclick="saveTask('${id||''}')">${T('save')}</button></div>`;
- drawImgs();repUI();$('#dlg').showModal();if(!id)$('#f-t').focus();
+ <div class="acts">${id?`<button onclick="del('${id}')">${T('del')}</button>`:''}<span class="sp"></span><button onclick="tryClose()">${T('cancel')}</button><button class="pri" onclick="saveTask('${id||''}')">${T('save')}</button></div>`;
+ drawImgs();repUI();$('#dlg').showModal();if(!id)$('#f-t').focus();editSnap=formState();
 }
 function drawImgs(){$('#f-i').innerHTML=draft.map((s,i)=>`<div><img src="${s}" alt="" onclick="openPic('draft',${i},event)"><button onclick="draft.splice(${i},1);drawImgs()" aria-label="remove">×</button></div>`).join('')}
 const VG=16;let vz={i:0,n:0,sc:1,x:0,y:0,g:null};
@@ -288,49 +338,102 @@ function vApply(){vImg().style.transform=`translate(${vz.x}px,${vz.y}px) scale($
 function vReset(){if(vz.sc!==1||vz.x||vz.y){vz.sc=1;vz.x=vz.y=0;vApply()}}
 function vClamp(){const a=(vz.sc-1)*vW()/2,b=(vz.sc-1)*$('#vs').clientHeight/2;vz.x=Math.max(-a,Math.min(a,vz.x));vz.y=Math.max(-b,Math.min(b,vz.y))}
 function vGo(d){const j=Math.max(0,Math.min(vz.n-1,vz.i+d));if(j!==vz.i){vReset();vz.i=j}vPos(true)}
-const shrink=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(f)});
-async function addImgs(inp){for(const f of inp.files)draft.push(await shrink(f));inp.value='';drawImgs()}
+const PQ=()=>({l:[600,.6],m:[800,.7],h:[1200,.8]})[S.pq||'m'];
+const shrink=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,PQ()[0]/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',PQ()[1]))};i.src=r.result};r.readAsDataURL(f)});
+async function addImgs(inp){const mx=+S.mp||0;for(const f of inp.files){if(mx&&draft.length>=mx){ask(T('picLimit').replace('{n}',mx));break}draft.push(await shrink(f))}inp.value='';drawImgs()}
 function saveTask(id){
  const title=$('#f-t').value.trim(),due=$('#f-d').value;
  if(!title||!due)return ask(T('bad'));
  const o={title,s:$('#f-s').value,due,added:$('#f-a').value||iso(new Date()),p:+$('#f-p').value,r:Math.max(0,+$('#f-r').value||0),notes:$('#f-n').value.trim(),imgs:draft};
  const rt=$('#f-rt').value;o.rep=rt?{t:rt,days:rt==='w'?[...document.querySelectorAll('#f-rw input:checked')].map(x=>+x.value):[],end:$('#f-e').value||''}:null;
  if(o.rep&&rt==='w'&&!o.rep.days.length)o.rep.days=[new Date(due+'T00:00').getDay()];
- if(id)Object.assign(S.tasks.find(x=>x.id===id),o);else S.tasks.push({id:'t'+Date.now(),done:false,...o});
+ S.lu=o.s;if(id)Object.assign(S.tasks.find(x=>x.id===id),o);else S.tasks.push({id:'t'+Date.now(),done:false,...o});
  if(save()){$('#dlg').close();render()}
 }
-function ask(msg,yes){const c=$('#cfm');
- c.innerHTML=`<p style="margin:0 0 4px">${esc(msg)}</p><div class="acts"><span class="sp"></span>${yes?`<button onclick="$('#cfm').close()">${T('cancel')}</button><button class="pri" id="cfm-y">${T('del')}</button>`:`<button class="pri" onclick="$('#cfm').close()">OK</button>`}</div>`;
+function ask(msg,yes,lab,cl){const c=$('#cfm');
+ c.innerHTML=`<p style="margin:0 0 4px">${esc(msg)}</p><div class="acts"><span class="sp"></span>${yes?`<button onclick="$('#cfm').close()">${cl||T('cancel')}</button><button class="pri" id="cfm-y">${lab||T('del')}</button>`:`<button class="pri" onclick="$('#cfm').close()">OK</button>`}</div>`;
  if(yes)$('#cfm-y').onclick=()=>{c.close();yes()};
  c.showModal()}
-function del(id){ask(T('confirm'),()=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();$('#dlg').close();render()})}
+function del(id){conf(T('confirm'),()=>{S.tasks=S.tasks.filter(x=>x.id!==id);save();$('#dlg').close();render()})}
 
-function openSet(){
- $('#dlg').innerHTML=`<h2>${T('settings')}</h2>
- <div class="row"><div><label>${T('lang')}</label><select onchange="S.lang=this.value;save();render();openSet()"><option value="en" ${S.lang==='en'?'selected':''}>English</option><option value="th" ${S.lang==='th'?'selected':''}>ไทย</option></select></div>
- <div><label>${T('defRemind')}</label><input type="number" min="0" max="60" value="${S.remind}" onchange="S.remind=Math.max(0,+this.value||0);save()"></div></div>
- <label>${T('subjects')}</label><div id="subs">${S.subjects.map(subRow).join('')}</div>
- <button onclick="addSub()">+ ${T('addSub')}</button>
- <div class="acts"><button onclick="exp()">${T('exp')}</button><button onclick="$('#imp').click()">${T('imp')}</button><span class="sp"></span><button class="pri" onclick="$('#dlg').close();render()">${T('close')}</button></div>
- <input id="imp" type="file" accept="application/json" hidden onchange="imp(this)">`;
- if(!$('#dlg').open)$('#dlg').showModal();
+const gOpen={0:true};
+function openSet(){editSnap=null;const st=$('#dlg').scrollTop,td=iso(new Date());
+ const o=(a,cur)=>a.map(([v,k,raw])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${raw?k:T(k)}</option>`).join('');
+ const sl=(lab,key,opts,cur,num,aft)=>`<div><label>${T(lab)}</label><select onchange="S.${key}=${num?'+':''}this.value;save();${aft||''}">${o(opts,cur)}</select></div>`;
+ const tg=(lab,key,def)=>`<label class="tg"><input type="checkbox" ${(def?S[key]!==false:!!S[key])?'checked':''} onchange="S.${key}=this.checked;save();render()">${T(lab)}</label>`;
+ const nb=(lab,key,max,aft)=>`<div><label>${T(lab)}</label><input type="number" min="0" max="${max}" value="${S[key]||0}" onchange="S.${key}=Math.max(0,+this.value||0);${aft||''}save()"></div>`;
+ const gp=(i,title,body)=>`<details class="grp" ${gOpen[i]?'open':''} ontoggle="gOpen[${i}]=this.open"><summary>${T(title)}</summary>${body}</details>`;
+ const secs=t=>[[3,3+' '+T('sec'),1],[5,5+' '+T('sec'),1],[10,10+' '+T('sec'),1]];
+ $('#dlg').innerHTML=`<h2>${T('settings')}</h2>`+
+ gp(0,'gGen',`<div class="row">${sl('lang','lang',[['en','English',1],['th','ไทย',1]],S.lang,0,'render();openSet()')}${sl('textSize','fs',[['s','fsS'],['m','fsM'],['l','fsL']],S.fs||'m',0,'render()')}</div>
+ <div class="row"><div><label>${T('accent')}</label><input type="color" value="${S.ac||'#e5383b'}" onchange="S.ac=this.value;save();render()"></div>${sl('dateFmt','df',[['short',fmtX('short',td),1],['dmy',fmtX('dmy',td),1],['iso',td,1]],S.df||'short',0,'render()')}</div>
+ <div class="row">${sl('startTab','st',[['list','list'],['cal','cal']],S.st||'list')}<div></div></div>`)+
+ gp(1,'gNew',`<div class="row">${sl('defPrio','dp',[[0,'low'],[1,'med'],[2,'high']],S.dp??1,1)}${sl('defSubj','ds',[['first','dsFirst'],['last','dsLast']],S.ds||'first')}</div>
+ <div class="row"><div><label>${T('defRemind')}</label><input type="number" min="0" max="60" value="${S.remind}" onchange="S.remind=Math.max(0,+this.value||0);save()"></div><div></div></div>`)+
+ gp(2,'gList',`${tg('oGiven','sg',1)}${tg('oNotes','sn',1)}${tg('oFlags','sf',1)}${tg('oCompact','cc',0)}${tg('oHi','rh',1)}
+ <div class="row">${sl('defSort','sd',[['auto','sAuto'],['due','sDue'],['given','sGiven'],['prio','sPrio']],S.sd||'auto')}<div></div></div>`)+
+ gp(3,'cal',`<div class="row">${sl('wkStart','wk',[[0,'sun'],[1,'mon']],S.wk||0,1,'render()')}<div></div></div>${tg('oCalFin','cf',0)}`)+
+ gp(4,'finished',`<div class="row">${sl('undoT','ut',secs(),S.ut||5,1)}${nb('autoDel','ad',3650)}</div>${tg('oConfirm','cd',1)}`)+
+ gp(5,'pics',`<div class="row">${sl('picQ','pq',[['l','qLow'],['m','qMed'],['h','qHigh']],S.pq||'m')}${sl('maxPics','mp',[[0,'noLimit'],[3,'3',1],[5,'5',1],[10,'10',1]],S.mp||0,1)}</div>`)+
+ gp(6,'subjects',`<div id="subs">${S.subjects.map(subRow).join('')}</div><div class="acts" style="margin-top:6px"><button onclick="addSub()">+ ${T('addSub')}</button></div>`)+
+ gp(7,'backup',`<div class="acts" style="margin-top:6px"><button onclick="exp()">${T('exp')}</button><button onclick="$('#imp').click()">${T('imp')}</button></div>
+ <div class="row">${nb('bkRemind','br',365,'if(S.br&&!S.lb)S.lb=iso(new Date());')}<div></div></div>
+ <div class="acts"><button onclick="resetSet()">${T('resetS')}</button><button onclick="wipe()">${T('wipe')}</button></div>`)+
+ `<div class="acts"><span class="sp"></span><button class="pri" onclick="$('#dlg').close()">${T('close')}</button></div>
+ <input id="imp" type="file" accept=".zip,.json,application/zip,application/json" hidden onchange="imp(this)">`;
+ if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=st;
 }
-const subRow=s=>`<div class="sub"><input value="${esc(sn(s))}" onchange="ren('${s.id}',this.value)"><input type="color" value="${s.c}" onchange="S.subjects.find(x=>x.id==='${s.id}').c=this.value;save()"><button onclick="delSub('${s.id}')" aria-label="${T('del')}">×</button></div>`;
+const subRow=(s,i,a)=>`<div class="sub"><button onclick="mvSub(${i},-1)" ${i?'':'disabled'} aria-label="up">▲</button><button onclick="mvSub(${i},1)" ${i<a.length-1?'':'disabled'} aria-label="down">▼</button><input value="${esc(sn(s))}" onchange="ren('${s.id}',this.value)"><input type="color" value="${s.c}" onchange="S.subjects.find(x=>x.id==='${s.id}').c=this.value;save()"><button onclick="delSub('${s.id}')" aria-label="${T('del')}">×</button></div>`;
+function mvSub(i,d){const a=S.subjects,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();openSet()}
+function wipe(){ask(T('wipeQ'),()=>{S.tasks=[];save();render();openSet()},T('wipe'))}
 function ren(id,v){const s=S.subjects.find(x=>x.id===id);if(v.trim()){s.n=v.trim();save()}}
 function addSub(){S.subjects.push({id:'s'+Date.now(),n:T('newSub'),c:PAL[S.subjects.length%PAL.length]});save();openSet()}
 function delSub(id){ask(T('confirmSub'),()=>{S.subjects=S.subjects.filter(x=>x.id!==id);if(filt===id)filt='';save();openSet()})}
-function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='homework-backup-'+iso(new Date())+'.json';a.click()}
-function imp(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.tasks)||!Array.isArray(d.subjects))throw 0;S=migrate(d);save();render();openSet()}catch(e){ask(T('badFile'))}};r.readAsText(f)}
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=-1;for(let i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return(c^-1)>>>0};
+async function pipe(kind,u){if(typeof CompressionStream==='undefined')return null;try{const x=kind==='c'?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw'),w=x.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(x.readable).arrayBuffer())}catch(e){return null}}
+async function zipFiles(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ const dt=new Date(),dd=((dt.getFullYear()-1980)<<9|(dt.getMonth()+1)<<5|dt.getDate())&0xffff,tm=(dt.getHours()<<11|dt.getMinutes()<<5|dt.getSeconds()>>1)&0xffff;
+ for(const f of files){let data=f.u,m=0;if(f.c){const z=await pipe('c',f.u);if(z&&z.length<f.u.length){data=z;m=8}}
+  const nm=enc.encode(f.n),crc=crc32(f.u),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,m,true);h.setUint16(10,tm,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,f.u.length,true);h.setUint16(26,nm.length,true);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,m,true);c.setUint16(12,tm,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,f.u.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  parts.push(new Uint8Array(h.buffer),nm,data);cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+data.length}
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cd.reduce((a,b)=>a+b.length,0),true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/zip'})}
+async function unzip(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+ const n=dv.getUint16(e+10,true),out={},dec=new TextDecoder();let p=dv.getUint32(e+16,true);
+ for(let i=0;i<n;i++){if(dv.getUint32(p,true)!==0x02014b50)throw 0;const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl));
+  const s0=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true);let d=u.subarray(s0,s0+cs);
+  if(m===8){d=await pipe('d',d);if(!d)throw 0}else if(m!==0)throw 0;
+  out[name]=d;p+=46+nl+el+cl}
+ return out}
+async function mkBackup(){const imgs=[],d=JSON.parse(JSON.stringify(S));
+ d.tasks.forEach(t=>{if(t.imgs)for(let k=0;k<t.imgs.length;k++){imgs.push(t.imgs[k]);t.imgs[k]='img:'+(imgs.length-1)}});
+ const files=[{n:'homework-data.json',u:new TextEncoder().encode(JSON.stringify(d)),c:1}];
+ for(let k=0;k<imgs.length;k++)files.push({n:'images/'+k+'.jpg',u:new Uint8Array(await(await fetch(imgs[k])).arrayBuffer()),c:0});
+ return zipFiles(files)}
+async function exp(){try{const b=await mkBackup(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='homework-backup-'+iso(new Date())+'.zip';a.click();S.lb=iso(new Date());save();render()}catch(e){ask(T('exportFail'))}}
+const b2url=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(new Blob([b],{type:'image/jpeg'}))});
+async function readBackup(buf){const u=new Uint8Array(buf);let d;
+ if(u[0]===0x50&&u[1]===0x4b){const z=await unzip(buf);d=JSON.parse(new TextDecoder().decode(z['homework-data.json']));
+  for(const t of d.tasks)if(t.imgs){const o=[];for(const x of t.imgs){const m=/^img:(\d+)$/.exec(x),b=m&&z['images/'+m[1]+'.jpg'];if(b)o.push(await b2url(b));else if(!m)o.push(x)}t.imgs=o}}
+ else d=JSON.parse(new TextDecoder().decode(u));
+ if(!Array.isArray(d.tasks)||!Array.isArray(d.subjects))throw 0;return d}
+async function imp(inp){const f=inp.files[0];inp.value='';if(!f)return;try{S=migrate(await readBackup(await f.arrayBuffer()));save();render();openSet()}catch(e){ask(T('badFile'))}}
 async function boot(){
  let d=null;
  try{d=await idbGet()}catch(e){}
  if(!d){try{d=JSON.parse(localStorage.getItem('hw_v1'))}catch(e){}}
  S=d&&d.tasks&&d.subjects?migrate(d):fresh();
- render();save();
+ if(S.st==='cal')view='cal';sortL=S.sd||'auto';purge();render();save();
  try{navigator.storage.persist()}catch(e){}
  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
-['dlg','cfm'].forEach(i=>{const d=document.getElementById(i);d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})});
+['dlg','cfm'].forEach(i=>{const d=document.getElementById(i);d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){if(i==='dlg')tryClose();else d.close()}})});
+const DL=document.getElementById('dlg');
+DL.addEventListener('cancel',e=>{if(dirty()){e.preventDefault();tryClose()}});
+DL.addEventListener('close',()=>{editSnap=null;render()});
 const V=document.getElementById('vw'),d2=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
 V.addEventListener('touchstart',e=>{if(!V.querySelector('#tk')||e.target.closest('button'))return;
  if(e.touches.length===2){vz.g={m:'z',d:d2(e),s:vz.sc};vPos(false)}
